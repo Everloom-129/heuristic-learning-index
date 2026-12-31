@@ -12,11 +12,11 @@ DOMAINS = {'vision', 'games', 'control', 'robotics', 'nlp', 'audio', 'science', 
 KINDS = {'neural', 'classical', 'engine', 'program', 'llm', 'human'}
 REQUIRED = {'id': str, 'task': str, 'domain': str, 'metric': str, 'direction': str, 'score': (int, float),
             'by': str, 'origin': str, 'date': str, 'source': str, 'evidence': str}
-OPTIONAL = {'suite': str, 'unit': str, 'baselines': list, 'model': str, 'language': str, 'input': str, 'trials': int,
+OPTIONAL = {'track': str, 'time': str, 'hardware': bool, 'tie': str, 'suite': str, 'unit': str, 'baselines': list, 'model': str, 'language': str, 'input': str, 'trials': int,
             'bytes': int, 'lines': int, 'size': str, 'cost': str, 'post': str, 'code': str, 'recheck': dict,
             'note': str, 'caveat': str, 'aggregate': bool}
 CHOICES = {'domain': DOMAINS, 'direction': {'higher', 'lower'}, 'origin': {'official', 'third-party'},
-           'evidence': {'code', 'paper', 'post'}}
+           'evidence': {'code', 'paper', 'post'}, 'track': {'hands', 'jepa', 'locomotion'}, 'tie': {'named', 'cited', 'endorsed'}}
 
 
 def is_num(v):
@@ -53,6 +53,8 @@ def check(entry, suites):
             yield f'baseline "{base["name"]}" needs a "kind": {", ".join(sorted(KINDS))}'
         elif base.keys() - {'name', 'score', 'kind', 'url'}:
             yield f'baseline "{base["name"]}" has an unknown field'
+    if entry.get('origin') == 'third-party' and 'tie' not in entry:
+        yield '"tie" is missing: does the source name heuristic learning ("named") or build on Weng\'s work ("cited")?'
     if 'recheck' in entry and set(entry['recheck']) != {'by', 'result', 'url'}:
         yield '"recheck" needs exactly "by", "result" and "url"'
 

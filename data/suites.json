@@ -16,5 +16,7 @@
  "life-zip": {"name": "life.zip", "blurb": "Biology predictors in a single NumPy expression. Two of the five programs contain neural networks and are left out."},
  "doudizhu": {"name": "DouDizhu", "blurb": "The three-player card game, against trained networks."},
  "mnist-95": {"name": "MNIST byte race", "blurb": "The smallest program that gets at least 95% on the 10,000 test digits."},
- "five-tasks": {"name": "Five-task two-arm challenge", "blurb": "Letters, a push recovery, a cube turn, markers and earbuds, in simulation."}
+ "hands": {"name": "Dexterous hands", "blurb": "Pens, balls, dice and cups in a robot hand."},
+ "locomotion": {"name": "Locomotion", "blurb": "Walking, tracking and push recovery, in simulation and on real robots."},
+ "five-tasks": {"name": "Solved JEPA, five tasks", "blurb": "Letters, a push recovery, a cube turn, markers and earbuds, in simulation."}
 }

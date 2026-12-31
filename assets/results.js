@@ -1,44 +1,33 @@
-// Draws the whole page from data/results.json, data/suites.json and data/audits.json.
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const href = u => /^https?:\/\//.test(u || '') ? esc(u) : '#';
-const DOMAINS = {vision: 'Vision', games: 'Games', control: 'Control', robotics: 'Robotics', nlp: 'Language', audio: 'Audio', science: 'Science', forecasting: 'Forecasting', generation: 'Generation', tabular: 'Tabular', reasoning: 'Reasoning'};
+// The full index: filters, the gap map, the table and the boards.
+import {$, T, chrome, load, enrich, tally, num, size, sizeOf, day, esc, href, bars, fail, REPO, ROOT} from './core.js';
+chrome('results'); document.body.insertAdjacentHTML('beforeend', '<div id="tip" role="tooltip" hidden></div>');
+const DOMAINS = {vision: T('Vision', '视觉'), games: T('Games', '游戏'), control: T('Control', '控制'), robotics: T('Robotics', '机器人'), nlp: T('Language', '语言'), audio: T('Audio', '音频'), science: T('Science', '科学'), forecasting: T('Forecasting', '预测'), generation: T('Generation', '生成'), tabular: T('Tabular', '表格'), reasoning: T('Reasoning', '推理')};
 const KIND = {neural: 'neural net', classical: 'classical method', engine: 'engine', program: 'program', llm: 'LLM playing directly', human: 'human'};
-const EVIDENCE = {code: 'Code', paper: 'Paper', post: 'Post'};
-
-const places = v => (String(v).split('.')[1] || '').length;
-function num(v, unit = '', dec = 0) {
-  const n = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(Math.max(dec, places(v)));
-  const s = n.replace(/^-/, '−');
-  return !unit ? s : unit === '%' || unit === '°' ? s + unit : `${s} ${unit}`;
-}
-const size = b => b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : b >= 1e5 ? `${Math.round(b / 1e3)} kB` : `${b.toLocaleString('en-US')} B`;
-const sizeOf = r => r.bytes ? size(r.bytes) : r.lines ? `${r.lines.toLocaleString('en-US')} lines` : '';
-function ratio(h, b, lower) {
-  if (lower) [h, b] = [b, h];
-  if (h < 0 && b < 0) [h, b] = [-b, -h];
-  return h > 0 && b > 0 ? h / b : null;
-}
+const EVIDENCE = {code: 'Code', paper: 'Paper', post: 'Post'}, TIE = {named: 'Named in the source', cited: 'Builds on Weng’s work', endorsed: 'Shared by Weng as an example'};
+const median = a => { a = a.filter(x => x != null).sort((x, y) => x - y); const n = a.length; return !n ? null : n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; };
 function relText(r) {
   if (r == null) return '';
   if (r >= 2) return `${r >= 10 ? Math.round(r) : r.toFixed(1)}×`;
   const p = r * 100;
-  return `${Math.abs(p - 100) < .1 && p !== 100 ? p.toFixed(2) : p < 10 ? p.toFixed(1) : Math.abs(p - 100) < 10 ? p.toFixed(1) : Math.round(p)}%`;
+  return `${Math.abs(p - 100) < .1 && p !== 100 ? p.toFixed(2) : p < 10 || Math.abs(p - 100) < 10 ? p.toFixed(1) : Math.round(p)}%`;
 }
-function enrich(r) {
-  const nets = (r.baselines || []).filter(b => b.kind === 'neural'), low = r.direction === 'lower';
-  if (nets.length) {
-    r.best = nets.reduce((a, b) => (low ? b.score < a.score : b.score > a.score) ? b : a);
-    r.rel = ratio(r.score, r.best.score, low);
-    r.out = r.score === r.best.score ? 'level' : (r.score > r.best.score) !== low ? 'ahead' : 'behind';
-  } else r.out = 'none';
-  r.dec = [r.score, ...(r.baselines || []).map(b => b.score)].some(places) || r.unit === '%' ? 1 : 0;
-  r.text = [r.task, r.by, r.model, r.metric, r.suite, DOMAINS[r.domain], r.note, ...(r.baselines || []).map(b => b.name)].join(' ').toLowerCase();
-  return r;
-}
-const median = a => { a = a.filter(x => x != null).sort((x, y) => x - y); const n = a.length; return !n ? null : n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; };
-const OUT = {ahead: 'ahead', level: 'level', behind: 'behind'};
-const tally = l => Object.keys(OUT).map(k => [k, l.filter(r => r.out === k).length]);
+const opt = (v, t) => `<option value="${v}">${t}</option>`;
+$('#main').innerHTML = `<section class="wrap" id="results"><h1>${T('All results', '全部结果')}</h1><p class="lede">${T('Each score is divided by the strongest neural baseline its own source reports. 100% means level with that network.', '每个成绩除以原文给出的最强神经网络基线，100% 表示持平。')}</p>
+  <div class="filters" role="group" aria-label="${T('Filters', '筛选')}"><div class="chips" id="domains"></div><div class="selects">
+    <label>${T('Source', '来源')} <select id="f-origin">${opt('', T('Everyone', '全部'))}${opt('official', 'Jiayi Weng')}${opt('third-party', T('Community', '社区'))}</select></label>
+    <label>${T('Outcome', '结果')} <select id="f-outcome">${opt('', T('Any', '不限'))}${opt('ahead', T('Ahead of the network', '领先网络'))}${opt('level', T('Level', '持平'))}${opt('behind', T('Behind the network', '落后网络'))}${opt('none', T('No neural baseline', '无网络基线'))}</select></label>
+    <label>${T('Sort', '排序')} <select id="f-sort">${opt('overview', T('Overview', '总览'))}${opt('rel', T('Relative score', '相对得分'))}${opt('date', T('Newest', '最新'))}${opt('bytes', T('Smallest program', '最小程序'))}</select></label>
+    <label class="search">${T('Search', '搜索')} <input id="f-q" type="search" placeholder="${T('Task, author, model', '任务、作者、模型')}" autocomplete="off"></label></div></div>
+  <figure class="card" id="map-card"><figcaption><strong>${T('Score relative to the strongest neural baseline', '相对最强神经网络基线的得分')}</strong><span class="legend"><span><i class="k ahead"></i>${T('Ahead', '领先')}</span><span><i class="k level"></i>${T('Level', '持平')}</span><span><i class="k behind"></i>${T('Behind', '落后')}</span><span><i class="k ring"></i>${T('Hollow: community', '空心：社区')}</span></span></figcaption><div id="map"></div><p class="fine">${T('The scale is stretched around 100%, where most results are. Select a dot to open its row.', '刻度在 100% 附近拉宽，多数结果在那里。点圆点可打开对应条目。')}</p></figure>
+  <div id="count" class="count" aria-live="polite"></div><div id="table" class="table"></div></section>
+<section class="wrap" id="boards"><h2 class="big">${T('Contests', '分榜')}</h2><div class="grid" id="board-grid"></div></section>
+<section class="wrap" id="checks"><h2 class="big">${T('Checks and limits', '质疑与审计')}</h2><p class="sub">${T('Audits, corrections and critiques that change how the numbers should be read.', '这些审计、更正和批评会影响你怎么看这些数字。')}</p><div class="audits" id="audits"></div></section>
+<section class="wrap prose" id="method"><h2 class="big">${T('How to read this index', '怎么看这份索引')}</h2><div class="cols">
+  <div><h3>${T('What counts', '收录标准')}</h3><p>${T('The program that makes the prediction must contain no neural network. Closed-form fits such as ridge regression, decision trees, lookup tables and search are allowed. An AI agent must have written or revised it using feedback from its runs.', '做预测的程序里不能有神经网络。岭回归等闭式拟合、决策树、查表和搜索可以用。程序须由 AI 智能体根据运行反馈编写或修改。')}</p><p>${T('A community entry must name heuristic learning or build on Weng’s posts. Programs that hide a small network are left out, however small they are.', '社区条目必须写明 heuristic learning，或基于翁家翌的文章。藏了小网络的程序不收，再小也不收。')}</p></div>
+  <div><h3>${T('Relative score', '相对得分')}</h3><p>${T('For accuracy, return or win rate it is the program’s score divided by the baseline’s. For errors it is the baseline divided by the program. In a match, an even 50% is the baseline.', '准确率、回报、胜率用程序成绩除以基线；误差类反过来。对弈以 50% 为基线。')}</p><p>${T('A ratio puts different tasks on one page. It does not make them equally hard, and a baseline can be old or weak. Open a row to see every baseline and the caveats.', '比值能把不同任务放在一张图里，但不代表难度相同，基线也可能旧或弱。展开条目可看全部基线和说明。')}</p></div>
+  <div><h3>${T('Evidence', '证据')}</h3><p>${T('<b>Code</b> means the program is public. <b>Paper</b> and <b>Post</b> mean we found a paper, or a post or article, and no public code. <b>Rechecked</b> means someone other than the author ran it again.', '<b>Code</b> 表示程序公开；<b>Paper</b> 和 <b>Post</b> 表示只找到论文或帖子；<b>Rechecked</b> 表示他人复测过。')}</p><p>${T('We copy numbers from the sources and do not rerun them.', '数字抄自原文，我们没有重跑。')}</p></div></div>
+  <p class="actions"><a class="btn primary" href="${REPO}/issues/new?template=new-result.yml">${T('Add a result', '提交结果')}</a><a class="btn" href="${REPO}/blob/main/data/results.json">${T('Open the data file', '打开数据文件')}</a><a class="btn" href="${REPO}/issues/new?template=correction.yml">${T('Report an error', '报告错误')}</a></p></section>`;
+const OUT = {ahead: T('ahead', '领先'), level: T('level', '持平'), behind: T('behind', '落后')};
 // Position on a scale that is stretched around parity.
 const K = 12, warp = r => Math.asinh(K * Math.log(r));
 
@@ -49,16 +38,6 @@ function visible() {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   return R.filter(r => (!state.domain || r.domain === state.domain) && (!state.origin || r.origin === state.origin)
     && (!state.outcome || r.out === state.outcome) && words.every(w => r.text.includes(w)));
-}
-
-/* ---------- header figure ---------- */
-function drawScore() {
-  const C = R.filter(r => r.best && !r.aggregate), t = Object.fromEntries(tally(C)), rest = C.filter(r => r.suite !== 'atari57'), u = Object.fromEntries(tally(rest));
-  const off = R.filter(r => r.origin === 'official').length, last = R.map(r => r.date).sort().pop();
-  $('#score').innerHTML = `<p class="head">Code is ahead of the strongest neural baseline in ${t.ahead} of ${C.length} comparisons.</p>
-    <div class="seg" role="img" aria-label="${t.ahead} ahead, ${t.level} level, ${t.behind} behind">${Object.entries(t).map(([k, n]) => `<span class="${k}" style="flex:${n}">${n}</span>`).join('')}</div>
-    <div class="legend"><span><i class="k sq ahead"></i>Ahead</span><span><i class="k sq level"></i>Level</span><span><i class="k sq behind"></i>Behind</span></div>
-    <div class="facts"><span><b>${u.ahead} of ${rest.length}</b> without the 57 Atari games</span><span><b>${R.length}</b> results in total</span><span><b>${off}</b> by Jiayi Weng, <b>${R.length - off}</b> by the community</span><span>Latest entry <b>${new Date(last + 'T12:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'})}</b></span></div>`;
 }
 
 /* ---------- gap map ---------- */
@@ -96,7 +75,7 @@ function relCell(rel, out, extra = '') {
   return `<div class="rel c-rel"><div class="top"><i class="k ${out}"></i>${relText(rel)} <small>${extra || OUT[out]}</small></div><div class="track"><i style="left:${left}%;width:${Math.max(half, .8)}%;background:var(--${out})"></i><b></b></div></div>`;
 }
 const tags = r => (r.recheck ? '<span class="tag">Rechecked</span>' : '') + (r.evidence !== 'code' ? `<span class="tag">${EVIDENCE[r.evidence]} only</span>` : '');
-const short = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+const short = day;
 function row(r) {
   const open = state.open.has(r.id), base = r.best || (r.baselines || [])[0];
   return `<button type="button" class="tr${r.rel == null ? ' norel' : ''}" id="r-${esc(r.id)}" data-row="${esc(r.id)}" aria-expanded="${open}">
@@ -105,14 +84,10 @@ function row(r) {
     <span class="c-base">${base ? `<span class="lab">${r.best ? 'Strongest network' : 'Baseline'}</span><span class="num">${num(base.score, r.unit, r.dec)}</span> <span class="m" style="display:block">${esc(base.name)}</span>` : '<span class="m">None reported</span>'}</span>
     ${relCell(r.rel, r.out)}<span class="c-size m num">${esc(sizeOf(r))}</span>${chev}</button>${open ? detail(r) : ''}`;
 }
-function bars(items, {unit = '', lab = '42%', max, show, dec = 0} = {}) {
-  max = max || Math.max(...items.map(i => Math.abs(i.v)));
-  return `<div class="bars" style="--lab:${lab}">${items.map(i => `<div class="br${i.code ? ' code' : ''}"><div class="n">${esc(i.n)}${i.s ? `<small>${esc(i.s)}</small>` : ''}</div><div class="b"><i style="width:calc((100% - 74px) * ${Math.min(1, Math.abs(i.v) / max)})"></i><span>${show ? show(i) : num(i.v, unit, dec)}</span></div></div>`).join('')}</div>`;
-}
 function detail(r) {
   const B = (r.baselines || []).map(b => ({n: b.name, s: KIND[b.kind], v: b.score}));
   const items = [{n: 'This program', v: r.score, code: true}, ...B].sort((a, b) => r.direction === 'lower' ? a.v - b.v : b.v - a.v);
-  const facts = [['Author', r.by], ['Written by', r.model], ['Size', [r.bytes && `${r.bytes.toLocaleString('en-US')} bytes`, r.lines && `${r.lines.toLocaleString('en-US')} lines`, r.size].filter(Boolean).join(', ')], ['Language', r.language], ['Input', r.input], ['Trials', r.trials && r.trials.toLocaleString('en-US')], ['Cost', r.cost], ['Date', r.date], ['Evidence', EVIDENCE[r.evidence]]].filter(f => f[1]);
+  const facts = [['Author', r.by], ['Written by', r.model], ['Size', [r.bytes && `${r.bytes.toLocaleString('en-US')} bytes`, r.lines && `${r.lines.toLocaleString('en-US')} lines`, r.size].filter(Boolean).join(', ')], ['Language', r.language], ['Input', r.input], ['Trials', r.trials && r.trials.toLocaleString('en-US')], ['Cost', r.cost], ['Date', r.date], ['Evidence', EVIDENCE[r.evidence]], ['Link to heuristic learning', r.tie && TIE[r.tie]], ['Robot', r.hardware && 'Real robot']].filter(f => f[1]);
   const links = [['Source', r.source], ['Post', r.post], ['Code', r.code]].filter((l, i, a) => l[1] && a.findIndex(m => m[1] === l[1]) === i);
   return `<div class="detail"><div>${B.length ? `<p><b>${esc(r.metric)}</b>${r.direction === 'lower' ? ', lower is better' : ''}</p>${bars(items, {unit: r.unit, dec: r.dec})}` : `<p><b>${esc(r.metric)}</b>: ${num(r.score, r.unit)}</p>`}</div>
     <div>${r.note ? `<p>${esc(r.note)}</p>` : ''}${r.caveat ? `<p class="cav">${esc(r.caveat)}</p>` : ''}${r.recheck ? `<p>Rechecked by <a href="${href(r.recheck.url)}">${esc(r.recheck.by)}</a>: ${esc(r.recheck.result)}.</p>` : ''}
@@ -139,9 +114,9 @@ function drawTable(list) {
     `<div class="tr th"><span>Task</span><span>Code</span><span>Strongest network</span><span>Relative score</span><span class="c-size">Size</span><span></span></div>` + cut.map(i => {
       if (!i.group) return row(i);
       const key = 'g:' + i.group, open = state.open.has(key), counts = tally(i.l).filter(x => x[1]), nets = counts.reduce((a, x) => a + x[1], 0),
-        t = nets ? [...counts.map(([k, n]) => `${n} ${k}`), nets < i.l.length && `${i.l.length - nets} without a network`].filter(Boolean).join(', ') : 'None reported';
+        t = nets ? [...counts.map(([k, n]) => `${n} ${OUT[k]}`), nets < i.l.length && `${i.l.length - nets} without a network`].filter(Boolean).join(', ') : 'None reported';
       return `<button type="button" class="tr group" data-row="${key}" aria-expanded="${open}"><span class="c-task"><span class="t">${esc(i.task)}</span><span class="tag">${i.l.length} results</span><span class="m" style="display:block">${esc(S[i.group].blurb)}</span></span>
-        <span class="c-score m"></span><span class="c-base m">${t}</span>${i.rel == null ? relCell(null) : relCell(i.rel, i.rel > 1 ? 'ahead' : i.rel < 1 ? 'behind' : 'level', `median<span class="mob"> of ${nets}: ${t}</span>`)}<span class="c-size"></span>${chev}</button>${open ? `<div class="kids">${i.l.map(row).join('')}</div>` : ''}`;
+        <span class="c-score m"></span><span class="c-base m">${t}</span>${i.rel == null ? relCell(null) : relCell(i.rel, i.rel > 1 ? 'ahead' : i.rel < 1 ? 'behind' : 'level', `${T('median', '中位数')}<span class="mob">: ${t}</span>`)}<span class="c-size"></span>${chev}</button>${open ? `<div class="kids">${i.l.map(row).join('')}</div>` : ''}`;
     }).join('') + (items.length > cut.length ? `<button type="button" class="more" data-more>Show ${items.length - cut.length} more rows</button>` : '');
 }
 
@@ -163,7 +138,6 @@ function drawBoards() {
     if (L.length) card(title, say, bars(L.slice(0, n).map(r => ({n: r.by, s: sub(r), v: r.bytes, code: true})), {show: i => size(i.v), max: L[L.length - 1].bytes}) + (L.length > 10 ? `<button type="button" class="more" data-board="${id}">${n > 10 ? 'Show fewer' : `Show all ${L.length}`}</button>` : ''), false);
   };
   race('mnist-95', 'mnist', 'MNIST in the fewest bytes', 'Every entry passes 95% on the 10,000 test digits. The language decides much of the size, so compare within one.', r => `${r.language}, ${r.score}%`);
-  race('five-tasks', 'five', 'Five robot tasks in the fewest bytes', 'Arrange letters, recover from a push, turn a cube layer, place markers, seat an earbud. Everyone built their own simulator, so success rates are not directly comparable.', r => [`${r.score}%`, r.input, r.recheck && 'rechecked'].filter(Boolean).join(', '));
   const ag = R.filter(r => r.suite === 'heuristic-nlp-agents').sort((a, b) => b.score - a.score);
   if (ag.length) card('Which model writes the best language programs?', 'Mean share of a fine-tuned Transformer’s score over 15 benchmarks. Each model had three rounds.', bars(ag.map(r => ({n: r.model, v: r.score, code: true})), {unit: '%', max: 100, dec: 1}), false);
   const fam = [['Text classification', ['ag-news', 'imdb', 'sst2']], ['Sentence pairs', ['snli', 'mrpc', 'stsb']], ['Sequence labeling', ['conll2003', 'ud-ewt-pos', 'wnut17']], ['Machine translation', ['multi30k-en-de', 'iwslt2017-en-de', 'opus-books-en-fr']], ['Extractive QA', ['squad-v1', 'squad-v2', 'adversarial-qa']]]
@@ -202,17 +176,13 @@ function wire() {
   };
   map.onpointerleave = () => { tip.hidden = true; };
   map.onclick = e => { const g = e.target.closest('.dot'); if (g) { tip.hidden = true; reveal(g.dataset.id); } };
-  $('#theme').onclick = () => {
-    const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', t = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t; try { localStorage.setItem('hli-theme', t); } catch {}
-  };
-  let w = innerWidth, id; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(id); id = setTimeout(() => drawMap(visible()), 120); });
+  const redraw = () => drawMap(visible()); addEventListener('themechange', redraw); let w = innerWidth, id; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(id); id = setTimeout(() => drawMap(visible()), 120); });
 }
 try {
-  const [a, b, c] = await Promise.all(['results', 'suites', 'audits'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(`data/${n}.json returned ${r.status}`); return r.json(); })));
-  R = a.map(enrich); S = b;
-  drawScore(); drawChips(); wire(); draw(); drawBoards(); drawAudits(c);
+  const [a, b, c] = await load('results.json', 'suites.json', 'audits.json');
+  R = a.map(enrich).map(r => { r.text = [r.task, r.by, r.model, r.metric, r.suite, r.track, DOMAINS[r.domain], r.note, ...(r.baselines || []).map(b => b.name)].join(' ').toLowerCase(); return r; }); S = b;
+  drawChips(); wire(); draw(); drawBoards(); drawAudits(c);
   if (location.hash.startsWith('#r-')) reveal(location.hash.slice(3)); else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 } catch (e) {
-  console.error(e); $('#score').innerHTML = `<p>The data did not load. ${esc(e.message)}. You can still read <a href="data/results.json">results.json</a>.</p>`;
+  fail($('#table'), e);
 }

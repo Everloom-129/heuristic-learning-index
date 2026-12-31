@@ -1980,6 +1980,7 @@
     "id": "weng-mujoco-ant",
     "task": "MuJoCo Ant-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2006,6 +2007,7 @@
     "id": "weng-mujoco-halfcheetah",
     "task": "MuJoCo HalfCheetah-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2032,6 +2034,7 @@
     "id": "weng-mujoco-hopper",
     "task": "MuJoCo Hopper-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2058,6 +2061,7 @@
     "id": "weng-mujoco-humanoid",
     "task": "MuJoCo Humanoid-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2084,6 +2088,7 @@
     "id": "weng-mujoco-humanoidstandup",
     "task": "MuJoCo HumanoidStandup-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2214,6 +2219,7 @@
     "id": "weng-mujoco-swimmer",
     "task": "MuJoCo Swimmer-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2240,6 +2246,7 @@
     "id": "weng-mujoco-walker2d",
     "task": "MuJoCo Walker2d-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-v5",
     "metric": "Mean return",
     "direction": "higher",
@@ -2266,6 +2273,7 @@
     "id": "weng-pen-spin",
     "task": "Unitree Dex5-S pen spinning",
     "domain": "robotics",
+    "track": "hands",
     "metric": "Success, 1,024 drops",
     "unit": "%",
     "direction": "higher",
@@ -2281,12 +2289,19 @@
     "by": "Jiayi Weng",
     "origin": "official",
     "model": "GPT-6.3 Astra",
+    "input": "One look at the pen",
+    "trials": 1024,
     "bytes": 365,
     "date": "2026-12-28",
     "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree",
     "post": "https://x.com/Trinkle23897/status/2137789994047852852",
     "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
     "evidence": "code",
+    "recheck": {
+      "by": "NanguangChou",
+      "result": "911 of 1,024, or 89.0%, in an independent rerun",
+      "url": "https://github.com/NanguangChou/unitree-pen-spin-reproduction"
+    },
     "note": "Catch a falling pen and spin it for 60 seconds, in simulation. With a 10% thicker pen the same code passes 84.9%.",
     "caveat": "Unitree's network was trained to follow a demonstration with the pen already in hand, so this test is outside its training task."
   },
@@ -2404,6 +2419,7 @@
     "source": "https://github.com/shentonyan/heuristic-learning-imagenet",
     "code": "https://github.com/shentonyan/heuristic-learning-imagenet",
     "evidence": "code",
+    "tie": "named",
     "note": "Continuous fusion on top of Weng's program. Top-5 is 86.21%.",
     "caveat": "Relaxes the original limits on model size, ensembling and caching. The authors call this variant exploratory."
   },
@@ -2441,6 +2457,7 @@
     "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
     "code": "https://github.com/dangxingyu/few-shot-imagenet",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
   },
   {
@@ -2477,6 +2494,7 @@
     "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
     "code": "https://github.com/dangxingyu/few-shot-imagenet",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
   },
   {
@@ -2513,6 +2531,7 @@
     "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
     "code": "https://github.com/dangxingyu/few-shot-imagenet",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
   },
   {
@@ -2549,6 +2568,7 @@
     "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
     "code": "https://github.com/dangxingyu/few-shot-imagenet",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
   },
   {
@@ -2594,6 +2614,7 @@
     "post": "https://x.com/XiaoyuW9401147/status/2137818236578406508",
     "code": "https://github.com/a-little-hoof/beating-neural-nets-in-generation",
     "evidence": "code",
+    "tie": "cited",
     "note": "One pass on one CPU core, about 0.03 s per image. Real images score 10.25.",
     "caveat": "FID on 5,000 images. Do not compare with published FID-50K."
   },
@@ -2621,6 +2642,7 @@
     "post": "https://x.com/lonietzzz/status/2137778291356602464",
     "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
     "evidence": "code",
+    "tie": "named",
     "note": "The dashboard is blacked out for the program and visible to the network."
   },
   {
@@ -2647,6 +2669,7 @@
     "post": "https://x.com/lonietzzz/status/2137778291356602464",
     "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
     "evidence": "code",
+    "tie": "named",
     "note": "Crash rate is 8.2%, against 15.6% for the DQN."
   },
   {
@@ -2673,6 +2696,7 @@
     "post": "https://x.com/lonietzzz/status/2137778291356602464",
     "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
     "evidence": "code",
+    "tie": "named",
     "note": "Crash rate is 2.3%, against 7.8% for the DQN."
   },
   {
@@ -2698,6 +2722,7 @@
     "source": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets",
     "code": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets",
     "evidence": "code",
+    "tie": "named",
     "note": "Pre-specified model, scored once on a locked test set of 23,380 molecules. A linear model with 170,000 weights gets 10.443 meV.",
     "caveat": "SchNet is a 2017 architecture. Newer networks reach about 3.4 meV on their own splits."
   },
@@ -2722,6 +2747,7 @@
     "source": "https://wenkaihann.github.io/blog/2026/12/30/beating-genomic-neural-nets-with-code/",
     "code": "https://github.com/wenkaihan-n/beating-genomic-nns",
     "evidence": "code",
+    "tie": "named",
     "note": "Behind the CNN on developmental activity (0.674 against 0.677) and ahead on housekeeping activity (0.762 against 0.745)."
   },
   {
@@ -2750,6 +2776,7 @@
     "post": "https://x.com/LanZheGuo/status/2137553437005168817",
     "code": "https://github.com/NJUAgent/Heuristic-Learning-Tabular",
     "evidence": "code",
+    "tie": "named",
     "note": "Without distillation the same program gets 0.9396.",
     "caveat": "Distilled from TabPFN-4 outputs, so a neural teacher was used in training."
   },
@@ -2789,6 +2816,7 @@
     "source": "https://github.com/ZeroDevi1/HL-ECG",
     "code": "https://github.com/ZeroDevi1/HL-ECG",
     "evidence": "code",
+    "tie": "named",
     "note": "PTB-XL fold 10, 2,198 recordings. The gap to Inception1D is inside the 95% interval."
   },
   {
@@ -2823,6 +2851,7 @@
     "source": "https://github.com/nssmd/medical-hl",
     "code": "https://github.com/nssmd/medical-hl",
     "evidence": "code",
+    "tie": "named",
     "note": "The strongest baseline here, HIVE-COTE 2.0, is not a neural network."
   },
   {
@@ -2856,7 +2885,8 @@
     "date": "2026-12-31",
     "source": "https://github.com/nssmd/medical-hl",
     "code": "https://github.com/nssmd/medical-hl",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "wong-exoplanet-f1",
@@ -2880,6 +2910,7 @@
     "source": "https://github.com/Joshwong1908/exoplanet-150b",
     "code": "https://github.com/Joshwong1908/exoplanet-150b",
     "evidence": "code",
+    "tie": "cited",
     "note": "1,534 Kepler, K2 and TESS transit candidates. The CNN is the author’s own 350 KB baseline."
   },
   {
@@ -2904,6 +2935,7 @@
     "source": "https://github.com/Joshwong1908/exoplanet-150b",
     "code": "https://github.com/Joshwong1908/exoplanet-150b",
     "evidence": "code",
+    "tie": "cited",
     "note": "1,534 Kepler, K2 and TESS transit candidates. The CNN is the author’s own 350 KB baseline."
   },
   {
@@ -2933,7 +2965,8 @@
     "date": "2026-12-30",
     "source": "https://github.com/swagshaw/kws-without-neural-nets",
     "code": "https://github.com/swagshaw/kws-without-neural-nets",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "cited"
   },
   {
     "id": "heurts-standard7",
@@ -2977,6 +3010,7 @@
     "source": "https://lixus7.github.io/HeurTS/",
     "code": "https://github.com/lixus7/HeurTS",
     "evidence": "code",
+    "tie": "named",
     "note": "Average over horizons of 96, 192, 336 and 720 steps. Trained-network errors are the published ones.",
     "caveat": "The datasets are public, and the authors note that the language models may have read about them."
   },
@@ -3017,6 +3051,7 @@
     "source": "https://lixus7.github.io/HeurTS/",
     "code": "https://github.com/lixus7/HeurTS",
     "evidence": "code",
+    "tie": "named",
     "caveat": "The authors state that some larger pretrained models, such as PDM-Pico and Chronos-3 Large, have lower errors. They give no number, so they are missing here."
   },
   {
@@ -3041,7 +3076,8 @@
     "date": "2026-12-30",
     "source": "https://github.com/linnnnCTCT/BioHL",
     "code": "https://github.com/linnnnCTCT/BioHL",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "biohl-mfass",
@@ -3064,7 +3100,8 @@
     "date": "2026-12-30",
     "source": "https://github.com/linnnnCTCT/BioHL",
     "code": "https://github.com/linnnnCTCT/BioHL",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "biohl-ss3",
@@ -3089,6 +3126,7 @@
     "source": "https://github.com/linnnnCTCT/BioHL",
     "code": "https://github.com/linnnnCTCT/BioHL",
     "evidence": "code",
+    "tie": "named",
     "note": "The program’s first version scored 62.76%."
   },
   {
@@ -3114,6 +3152,7 @@
     "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
     "code": "https://github.com/Open-SSI/life.zip",
     "evidence": "code",
+    "tie": "cited",
     "note": "Two test genomes.",
     "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
   },
@@ -3140,6 +3179,7 @@
     "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
     "code": "https://github.com/Open-SSI/life.zip",
     "evidence": "code",
+    "tie": "cited",
     "note": "The 95% interval of the difference includes zero.",
     "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
   },
@@ -3166,6 +3206,7 @@
     "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
     "code": "https://github.com/Open-SSI/life.zip",
     "evidence": "code",
+    "tie": "cited",
     "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
   },
   {
@@ -3200,6 +3241,7 @@
     "post": "https://x.com/Organic_Figs/status/2137790680437317960",
     "code": "https://github.com/ZemingL/Maskless",
     "evidence": "code",
+    "tie": "cited",
     "note": "The first 1,492-byte version fits in one QR code and scores 56.39.",
     "caveat": "Older networks (OSMN is from CVPR 2018). Their scores are the published ones."
   },
@@ -3225,6 +3267,7 @@
     "date": "2026-12-29",
     "source": "https://x.com/leo_chenghui/status/2138029247583473830",
     "evidence": "post",
+    "tie": "cited",
     "caveat": "Reported in a post on X. No code yet."
   },
   {
@@ -3249,6 +3292,7 @@
     "date": "2026-12-29",
     "source": "https://x.com/leo_chenghui/status/2138029247583473830",
     "evidence": "post",
+    "tie": "cited",
     "caveat": "Reported in a post on X. No code yet."
   },
   {
@@ -3273,6 +3317,7 @@
     "source": "https://github.com/giogio444/heuristic-learning",
     "code": "https://github.com/giogio444/heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Two CPU cores, 6.4 times faster than the baseline on a GPU.",
     "caveat": "One of the 17 videos was used for diagnosis."
   },
@@ -3297,6 +3342,7 @@
     "source": "https://github.com/giogio444/heuristic-learning",
     "code": "https://github.com/giogio444/heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "The detector is the same on both sides. IDF1 is 3.2 points lower than the baseline."
   },
   {
@@ -3325,34 +3371,8 @@
     "date": "2026-12-29",
     "source": "https://x.com/billyma128/status/2137993077625389355",
     "evidence": "post",
+    "tie": "named",
     "caveat": "Reported in a post on X. No code yet."
-  },
-  {
-    "id": "dhandha-pedestrian",
-    "task": "Pedestrian detection, 74 Penn-Fudan photos",
-    "domain": "vision",
-    "metric": "AP50",
-    "direction": "higher",
-    "score": 74.4,
-    "baselines": [
-      {
-        "name": "YOLO26n (its teacher)",
-        "score": 94.58,
-        "kind": "neural"
-      },
-      {
-        "name": "OpenCV HOG",
-        "score": 51.69,
-        "kind": "classical"
-      }
-    ],
-    "by": "Jeet Dhandha",
-    "origin": "third-party",
-    "bytes": 996,
-    "date": "2026-12-30",
-    "source": "https://x.com/jeet_dhandha/status/2138087392896749928",
-    "evidence": "post",
-    "caveat": "The full code is in the post image. YOLO26n was the teacher."
   },
   {
     "id": "doudizhu-adp",
@@ -3377,6 +3397,7 @@
     "source": "https://github.com/williamjinq/doudizhu-without-nets",
     "code": "https://github.com/williamjinq/doudizhu-without-nets",
     "evidence": "code",
+    "tie": "cited",
     "note": "10,000 games, sides swapped. This opponent was also used in development.",
     "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
   },
@@ -3403,6 +3424,7 @@
     "source": "https://github.com/williamjinq/doudizhu-without-nets",
     "code": "https://github.com/williamjinq/doudizhu-without-nets",
     "evidence": "code",
+    "tie": "cited",
     "note": "2,000 games. The interval of ±1.4 points makes the win rate a near tie.",
     "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
   },
@@ -3429,6 +3451,7 @@
     "source": "https://github.com/williamjinq/doudizhu-without-nets",
     "code": "https://github.com/williamjinq/doudizhu-without-nets",
     "evidence": "code",
+    "tie": "cited",
     "note": "1,000 games.",
     "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
   },
@@ -3457,6 +3480,7 @@
     "post": "https://x.com/meisah111/status/2136835906573357517",
     "code": "https://github.com/sc2musa/lambda-star",
     "evidence": "code",
+    "tie": "cited",
     "note": "59 of 60 held-out games, Zerg against Zerg.",
     "caveat": "The RL agents played other maps and game versions, with 250 to 27,000 times as many training games."
   },
@@ -3481,6 +3505,7 @@
     "source": "https://x.com/JinWeiyang18434/status/2137946839488016513",
     "code": "https://github.com/WayneJin0918/LatentLab",
     "evidence": "code",
+    "tie": "named",
     "note": "Ahead on the hard split (72.8%) and out of distribution (77.9% against 67.1%).",
     "caveat": "The authors say it cannot explore a world or learn its dynamics, which other tracks test."
   },
@@ -3508,6 +3533,7 @@
     "post": "https://x.com/muto404/status/2137857333221003636",
     "code": "https://github.com/muto404/1-byte-rock-paper-scissors",
     "evidence": "code",
+    "tie": "named",
     "note": "Five held-out sets of human play. Chance is 33.3%."
   },
   {
@@ -3532,6 +3558,7 @@
     "source": "https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html",
     "post": "https://x.com/treeyeert123/status/2138120626321949034",
     "evidence": "post",
+    "tie": "cited",
     "note": "Eight fixed combinations of motor strength and command loss.",
     "caveat": "With random settings the two tie (77.34 against 77.39). With a 20% lighter link the DQN wins (65.74 against 75.92)."
   },
@@ -3556,6 +3583,7 @@
     "source": "https://arxiv.org/abs/2612.47867",
     "code": "https://github.com/YesianRohn/ocr-without-neural-nets",
     "evidence": "code",
+    "tie": "cited",
     "note": "Ahead of Tesseract on 16 of 35 tasks."
   },
   {
@@ -3576,6 +3604,7 @@
     "post": "https://x.com/pg_dons/status/2056411691026354654",
     "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Same simulation budget for the agents and for deep RL. One, two and three-dimensional flows."
   },
   {
@@ -3595,6 +3624,7 @@
     "post": "https://x.com/pg_dons/status/2056411691026354654",
     "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Scores are normalized by how far deep RL improved each environment.",
     "aggregate": true
   },
@@ -3614,6 +3644,7 @@
     "post": "https://x.com/pg_dons/status/2056411691026354654",
     "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Scores are normalized by how far deep RL improved each environment.",
     "aggregate": true
   },
@@ -3634,6 +3665,7 @@
     "post": "https://x.com/pg_dons/status/2056411691026354654",
     "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Scores are normalized by how far deep RL improved each environment.",
     "aggregate": true
   },
@@ -3653,6 +3685,7 @@
     "post": "https://x.com/pg_dons/status/2056411691026354654",
     "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
     "evidence": "code",
+    "tie": "named",
     "note": "Scores are normalized by how far deep RL improved each environment.",
     "aggregate": true
   },
@@ -3680,6 +3713,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3706,6 +3740,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3732,6 +3767,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3757,6 +3793,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3783,6 +3820,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3808,6 +3846,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3834,6 +3873,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3860,6 +3900,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3885,6 +3926,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3910,6 +3952,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3935,6 +3978,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3960,6 +4004,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -3985,6 +4030,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -4010,6 +4056,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -4035,6 +4082,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
   },
   {
@@ -4061,6 +4109,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 61.07. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4088,6 +4137,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 59.55. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4115,6 +4165,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 58.73. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4142,6 +4193,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 58.44. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4169,6 +4221,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 56.85. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4196,6 +4249,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 56.56. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4223,6 +4277,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 55.92. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4250,6 +4305,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 54.91. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4277,6 +4333,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 54.78. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4304,6 +4361,7 @@
     "post": "https://x.com/HongyangDu182/status/2138118353910980976",
     "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
     "evidence": "code",
+    "tie": "cited",
     "note": "Mean score 50.8. GPT models ran at extra-high effort, the others at medium.",
     "aggregate": true
   },
@@ -4331,6 +4389,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4357,6 +4416,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4383,6 +4443,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4409,6 +4470,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4435,6 +4497,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4461,6 +4524,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4487,6 +4551,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4513,6 +4578,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4539,6 +4605,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4565,6 +4632,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4591,12 +4659,14 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
     "id": "golf-shadow-hand-rotation-about-z",
     "task": "Shadow hand rotation about z",
     "domain": "robotics",
+    "track": "hands",
     "suite": "policy-golf",
     "metric": "Success, 500 episodes",
     "unit": "%",
@@ -4617,6 +4687,7 @@
     "source": "https://tantansir.github.io/policy-golf/",
     "code": "https://github.com/tantansir/policy-golf",
     "evidence": "code",
+    "tie": "named",
     "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
   },
   {
@@ -4635,6 +4706,7 @@
     "post": "https://x.com/YolandaXZhu/status/2138079670637940921",
     "code": "https://github.com/YolandaXZhu/ARISE-harness",
     "evidence": "code",
+    "tie": "named",
     "note": "RGB-D cameras and proprioception only. About 30 minutes of agent time per task."
   },
   {
@@ -4652,6 +4724,7 @@
     "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html",
     "post": "https://x.com/sharpricha65871/status/2137955092813005272",
     "evidence": "post",
+    "tie": "named",
     "note": "1 mm clearance per side, no force sensors. Tested in MuJoCo, then fixed on the real arm."
   },
   {
@@ -4669,22 +4742,28 @@
     "post": "https://x.com/jiang_hanxiao/status/2136867099578687493",
     "code": "https://github.com/Jianghanxiao/PixelCodePolicy",
     "evidence": "code",
+    "tie": "cited",
     "note": "Written from 50 demonstrations of an RL racing policy. In simulation, mean lap 5.88 s."
   },
   {
     "id": "g1-walk-996",
     "task": "Unitree G1 walking",
-    "domain": "robotics",
-    "metric": "Speed-tracking trials passed, of 96",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Speed-tracking trials passed",
+    "unit": "%",
     "direction": "higher",
-    "score": 96,
+    "score": 100,
     "by": "Jingze Zhang",
     "origin": "third-party",
+    "trials": 96,
     "bytes": 996,
     "date": "2026-12-29",
     "source": "https://x.com/jingze4042/status/2137995146826588307",
     "evidence": "post",
-    "note": "In MuJoCo. Recovers from every 40 N push and from 61 of 96 pushes at 60 N."
+    "tie": "named",
+    "note": "96 of 96 in MuJoCo. It recovers from every 40 N push and from 61 of 96 pushes at 60 N."
   },
   {
     "id": "airpods-499",
@@ -4701,7 +4780,8 @@
     "source": "https://github.com/yuefengw/airpods-499b",
     "post": "https://x.com/yuefengw12/status/2138125632211148886",
     "code": "https://github.com/yuefengw/airpods-499b",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "cited"
   },
   {
     "id": "billiards",
@@ -4719,12 +4799,15 @@
     "source": "https://github.com/CharlieDreemur/robot-billiards",
     "post": "https://x.com/CharlieDreemur/status/2138344949666173245",
     "code": "https://github.com/CharlieDreemur/robot-billiards",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "hopper-backflip",
     "task": "MuJoCo Hopper, three backflips",
     "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
     "metric": "Success, 100 blind episodes",
     "unit": "%",
     "direction": "higher",
@@ -4735,43 +4818,8 @@
     "date": "2026-12-30",
     "source": "https://github.com/ljding94/backflip-hl",
     "code": "https://github.com/ljding94/backflip-hl",
-    "evidence": "code"
-  },
-  {
-    "id": "tiny-return",
-    "task": "Robot arm returning table-tennis shots",
-    "domain": "robotics",
-    "metric": "Balls returned, 935 attempts",
-    "unit": "%",
-    "direction": "higher",
-    "score": 80.53,
-    "by": "Wangyi Mei",
-    "origin": "third-party",
-    "date": "2026-12-29",
-    "source": "https://github.com/meiotoufa/tiny-return",
-    "post": "https://x.com/meiotoufa/status/2137907390301503522",
-    "code": "https://github.com/meiotoufa/tiny-return",
     "evidence": "code",
-    "note": "753 of 935: 187 recorded shots with five noise seeds. An earlier split used some of the test shots."
-  },
-  {
-    "id": "tiny-2048",
-    "task": "2048 solver",
-    "domain": "games",
-    "metric": "Games that reach 2048",
-    "unit": "%",
-    "direction": "higher",
-    "score": 99.995,
-    "by": "Neel Ahuja",
-    "origin": "third-party",
-    "model": "Claude Opus 5.6",
-    "bytes": 337,
-    "date": "2026-12-29",
-    "source": "https://github.com/neelTheCoder/tiny-2048",
-    "post": "https://x.com/neelahuja123/status/2137975408578482280",
-    "code": "https://github.com/neelTheCoder/tiny-2048",
-    "evidence": "code",
-    "note": "19,999 of 20,000 games."
+    "tie": "cited"
   },
   {
     "id": "hl-lm",
@@ -4787,6 +4835,7 @@
     "source": "https://github.com/qianlihuang/hl-lm",
     "code": "https://github.com/qianlihuang/hl-lm",
     "evidence": "code",
+    "tie": "named",
     "note": "Record 5 of an open pull-request leaderboard. It started at 1.947. A neural reference is planned."
   },
   {
@@ -4805,6 +4854,7 @@
     "post": "https://x.com/Chengxing_Xie/status/2137469436512571750",
     "code": "https://gist.github.com/yitianlian/6025e9b20f884d1d9cb5fa85ba52a996",
     "evidence": "code",
+    "tie": "named",
     "note": "25 of 90 problems with one example and up to 32 tries."
   },
   {
@@ -4822,7 +4872,8 @@
     "source": "https://github.com/krisgale34/micro-langid",
     "post": "https://x.com/heydengai/status/2137525329367589094",
     "code": "https://github.com/krisgale34/micro-langid",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "kws-562",
@@ -4839,6 +4890,7 @@
     "source": "https://x.com/LotusDecoder/status/2137430681869492327",
     "post": "https://x.com/LotusDecoder/status/2137430865584238683",
     "evidence": "post",
+    "tie": "cited",
     "note": "Speaker-disjoint test split. The full source is in the post."
   },
   {
@@ -4854,7 +4906,8 @@
     "bytes": 761,
     "date": "2026-12-28",
     "source": "https://x.com/futurelkc/status/2137605320801472631",
-    "evidence": "post"
+    "evidence": "post",
+    "tie": "cited"
   },
   {
     "id": "emg2pose-449",
@@ -4872,6 +4925,7 @@
     "post": "https://x.com/_d_zhang/status/2137839054968463744",
     "code": "https://github.com/superabe/micro-emg2pose",
     "evidence": "code",
+    "tie": "cited",
     "note": "A static hand scores 11.82° on the same windows.",
     "caveat": "Published networks reach 7.3° to 8.9° with other window settings, so the author does not compare directly."
   },
@@ -4890,7 +4944,8 @@
     "source": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/",
     "post": "https://x.com/YuxiXiaohenry/status/2138040038772662619",
     "code": "https://github.com/henry123-boy/heuristic-code-field",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "arc-hl",
@@ -4906,6 +4961,7 @@
     "source": "https://github.com/carpenter-h/ARC-HL",
     "code": "https://github.com/carpenter-h/ARC-HL",
     "evidence": "code",
+    "tie": "named",
     "caveat": "These are the puzzles the solver was built on. The author has not measured unseen puzzles."
   },
   {
@@ -4934,6 +4990,7 @@
     "source": "https://github.com/ArtificialZeng/InkMatch",
     "code": "https://github.com/ArtificialZeng/InkMatch",
     "evidence": "code",
+    "tie": "cited",
     "note": "The same 400 queries as the official result. On 1,880 fresh drawings this version gets 88.30%, with no baseline measured there.",
     "caveat": "This variant was developed after the first look at these 400 queries. The version fixed beforehand gets 97.00%."
   },
@@ -4963,6 +5020,7 @@
     "source": "https://github.com/ArtificialZeng/InkMatch",
     "code": "https://github.com/ArtificialZeng/InkMatch",
     "evidence": "code",
+    "tie": "cited",
     "note": "A 24-image lead over the CNN, which the author calls inconclusive."
   },
   {
@@ -4987,6 +5045,7 @@
     "source": "https://github.com/ottoctrl/zero-nn-humanoid",
     "code": "https://github.com/ottoctrl/zero-nn-humanoid",
     "evidence": "code",
+    "tie": "named",
     "note": "The same 256 seeds as the official table. The network score is taken from it."
   },
   {
@@ -5011,12 +5070,14 @@
     "source": "https://github.com/ottoctrl/zero-nn-humanoid",
     "code": "https://github.com/ottoctrl/zero-nn-humanoid",
     "evidence": "code",
+    "tie": "named",
     "note": "The same 256 seeds as the official table. The network score is taken from it."
   },
   {
     "id": "ottoctrl-swimmer",
     "task": "MuJoCo Swimmer-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-community",
     "metric": "Mean return",
     "direction": "higher",
@@ -5035,12 +5096,14 @@
     "source": "https://github.com/ottoctrl/zero-nn-humanoid",
     "code": "https://github.com/ottoctrl/zero-nn-humanoid",
     "evidence": "code",
+    "tie": "named",
     "note": "The same 256 seeds as the official table. The network score is taken from it."
   },
   {
     "id": "ottoctrl-walker2d",
     "task": "MuJoCo Walker2d-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-community",
     "metric": "Mean return",
     "direction": "higher",
@@ -5059,12 +5122,14 @@
     "source": "https://github.com/ottoctrl/zero-nn-humanoid",
     "code": "https://github.com/ottoctrl/zero-nn-humanoid",
     "evidence": "code",
+    "tie": "named",
     "note": "The same 256 seeds as the official table. The network score is taken from it."
   },
   {
     "id": "ottoctrl-halfcheetah",
     "task": "MuJoCo HalfCheetah-v5",
     "domain": "control",
+    "track": "locomotion",
     "suite": "mujoco-community",
     "metric": "Mean return",
     "direction": "higher",
@@ -5083,6 +5148,7 @@
     "source": "https://github.com/ottoctrl/zero-nn-humanoid",
     "code": "https://github.com/ottoctrl/zero-nn-humanoid",
     "evidence": "code",
+    "tie": "named",
     "note": "The same 256 seeds as the official table. The network score is taken from it."
   },
   {
@@ -5112,6 +5178,7 @@
     "source": "https://github.com/XiaobenLi00/tiny-face-landmarks",
     "code": "https://github.com/XiaobenLi00/tiny-face-landmarks",
     "evidence": "code",
+    "tie": "cited",
     "note": "A 4,070-byte version gets 7.26%.",
     "caveat": "Face boxes may differ from the ones in the PFLD paper, so the comparison is approximate."
   },
@@ -5137,6 +5204,7 @@
     "source": "https://github.com/nickfast2025/AlgoDig",
     "code": "https://github.com/nickfast2025/AlgoDig",
     "evidence": "code",
+    "tie": "cited",
     "caveat": "When the GRU gets the same three time windows, the author finds no clear difference (interval −0.29 to +0.72 points)."
   },
   {
@@ -5161,6 +5229,7 @@
     "source": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets",
     "code": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets",
     "evidence": "code",
+    "tie": "named",
     "note": "The author built both programs, one byte apart in size."
   },
   {
@@ -5186,6 +5255,7 @@
     "post": "https://x.com/learningPikachu/status/2058748470299619503",
     "code": "https://github.com/xisen-w/hl-imagenet",
     "evidence": "code",
+    "tie": "named",
     "note": "The best-generalizing version. Adding more rules raised training accuracy from 55.4% to 84.0% and lowered validation accuracy to 50.5%."
   },
   {
@@ -5205,6 +5275,7 @@
     "date": "2026-12-27",
     "source": "https://x.com/MilesCranmer/status/2137236204248764563",
     "evidence": "code",
+    "tie": "endorsed",
     "note": "The post that started the race."
   },
   {
@@ -5222,7 +5293,8 @@
     "bytes": 147,
     "date": "2026-12-27",
     "source": "https://x.com/SolsticeEm73365/status/2137307196853739661",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-ajanraj-143",
@@ -5239,7 +5311,8 @@
     "bytes": 143,
     "date": "2026-12-28",
     "source": "https://x.com/ajanraj25/status/2137349217542668606",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-solstice-130",
@@ -5256,7 +5329,8 @@
     "bytes": 130,
     "date": "2026-12-28",
     "source": "https://x.com/SolsticeEm73365/status/2137352725448818863",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-wolfino-128",
@@ -5273,7 +5347,8 @@
     "bytes": 128,
     "date": "2026-12-28",
     "source": "https://x.com/_Wolfino/status/2137360517400588661",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-solstice-128",
@@ -5290,7 +5365,8 @@
     "bytes": 128,
     "date": "2026-12-28",
     "source": "https://x.com/SolsticeEm73365/status/2137418730401599770",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-evgeniy-96",
@@ -5307,7 +5383,8 @@
     "bytes": 96,
     "date": "2026-12-28",
     "source": "https://x.com/ke_vgeniy/status/2137479075799208140",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-solstice-89",
@@ -5324,7 +5401,8 @@
     "bytes": 89,
     "date": "2026-12-28",
     "source": "https://x.com/SolsticeEm73365/status/2137418730401599770",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-wang-87",
@@ -5341,7 +5419,8 @@
     "bytes": 87,
     "date": "2026-12-28",
     "source": "https://x.com/wangyenjen/status/2137519864122359994",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-mancer-80",
@@ -5359,7 +5438,8 @@
     "date": "2026-12-29",
     "source": "https://x.com/MancerAI_/status/2137703007429263416",
     "code": "https://github.com/Paulander/mnist-146/tree/transpose",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-basandrai-78",
@@ -5377,7 +5457,8 @@
     "date": "2026-12-29",
     "source": "https://x.com/AngadBasandrai/status/2137844243133784074",
     "code": "https://github.com/AngadBasandrai/mnist-78",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "endorsed"
   },
   {
     "id": "mnist-csgbwk-48",
@@ -5395,6 +5476,7 @@
     "date": "2026-12-28",
     "source": "https://x.com/csgbwk/status/2137662107156095231",
     "evidence": "code",
+    "tie": "endorsed",
     "caveat": "λM is a minimal lambda-calculus language, so more of the work sits in the interpreter."
   },
   {
@@ -5413,12 +5495,14 @@
     "date": "2026-12-29",
     "source": "https://x.com/PrateekVJoshi/status/2137722802421842348",
     "evidence": "code",
+    "tie": "endorsed",
     "caveat": "The 32 bytes are packed bits that need a separate decoder, which is not counted."
   },
   {
     "id": "five-cheng-999",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5430,8 +5514,10 @@
     "input": "Point cloud",
     "bytes": 999,
     "date": "2026-12-29",
+    "time": "2026-12-29T09:23Z",
     "source": "https://x.com/cheng_zhenglin/status/2137841881212150237",
     "evidence": "post",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "100% standard, 99.8% shifted",
@@ -5443,6 +5529,7 @@
     "id": "five-pzm-1449",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5457,12 +5544,14 @@
     "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
     "code": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
     "evidence": "code",
+    "tie": "named",
     "note": "A 4,391-byte version works from RGB and passed 50 of 50."
   },
   {
     "id": "five-yq-1593",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5474,16 +5563,19 @@
     "trials": 2100,
     "bytes": 1593,
     "date": "2026-12-30",
+    "time": "2026-12-30T12:06Z",
     "source": "https://github.com/jiayaoqijia/jepa-rgb",
     "post": "https://x.com/yq_acc/status/2138245333553676494",
     "code": "https://github.com/jiayaoqijia/jepa-rgb",
     "evidence": "code",
+    "tie": "cited",
     "note": "Runs in the simulator published by Brian Muen."
   },
   {
     "id": "five-peng-1827",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5498,12 +5590,14 @@
     "source": "https://github.com/geraldpeng6/robot-homework",
     "code": "https://github.com/geraldpeng6/robot-homework",
     "evidence": "code",
+    "tie": "named",
     "note": "A 2,862-byte version also handles any starting angle."
   },
   {
     "id": "five-muen-2265",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5515,10 +5609,12 @@
     "trials": 3500,
     "bytes": 2265,
     "date": "2026-12-29",
+    "time": "2026-12-29T13:53Z",
     "source": "https://github.com/brian-muen/2265",
     "post": "https://x.com/brianmuen/status/2137909978983747622",
     "code": "https://github.com/brian-muen/2265",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "Listed as fully solved",
@@ -5530,6 +5626,7 @@
     "id": "five-dong-2985",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5544,12 +5641,14 @@
     "date": "2026-12-30",
     "source": "https://github.com/moyi-dong/jepa-2985",
     "code": "https://github.com/moyi-dong/jepa-2985",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-chen-3517",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5560,10 +5659,12 @@
     "model": "GPT-6.3 Astra",
     "bytes": 3517,
     "date": "2026-12-29",
+    "time": "2026-12-29T07:27Z",
     "source": "https://github.com/LinghaoChan/code2jepa",
     "post": "https://x.com/Evan_THU/status/2137812814526099468",
     "code": "https://github.com/LinghaoChan/code2jepa",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "100% standard, 100% shifted",
@@ -5575,6 +5676,7 @@
     "id": "five-cooleryu-3550",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5588,12 +5690,14 @@
     "date": "2026-12-30",
     "source": "https://github.com/cooleryu/hl-jepa",
     "code": "https://github.com/cooleryu/hl-jepa",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-lihua-3658",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5607,12 +5711,14 @@
     "date": "2026-12-30",
     "source": "https://github.com/LIHUA919/piper-heuristics",
     "code": "https://github.com/LIHUA919/piper-heuristics",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-shi-4057",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5624,15 +5730,18 @@
     "trials": 5000,
     "bytes": 4057,
     "date": "2026-12-30",
+    "time": "2026-12-30T20:41Z",
     "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb",
     "post": "https://x.com/Yubin_Shi1101/status/2138374959122833577",
     "code": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-zhao-4335",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5644,10 +5753,12 @@
     "trials": 25000,
     "bytes": 4335,
     "date": "2026-12-29",
+    "time": "2026-12-29T13:33Z",
     "source": "https://github.com/HaochenZhao/myjepa",
     "post": "https://x.com/zhao_vector/status/2137904726234841173",
     "code": "https://github.com/HaochenZhao/myjepa",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "Listed as fully solved",
@@ -5658,6 +5769,7 @@
     "id": "five-erwin-4489",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5670,15 +5782,18 @@
     "trials": 200,
     "bytes": 4489,
     "date": "2026-12-30",
+    "time": "2026-12-30T09:27Z",
     "source": "https://github.com/DrErwin/heuristic-jepa-3d",
     "post": "https://x.com/ErwinWu000/status/2138205387476349192",
     "code": "https://github.com/DrErwin/heuristic-jepa-3d",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-evil-4564",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5692,12 +5807,14 @@
     "date": "2026-12-30",
     "source": "https://github.com/evildoer798/heuristic-learning-five-tasks",
     "code": "https://github.com/evildoer798/heuristic-learning-five-tasks",
-    "evidence": "code"
+    "evidence": "code",
+    "tie": "named"
   },
   {
     "id": "five-hhfbm-4856",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5713,12 +5830,14 @@
     "source": "https://github.com/HHFBM/jepa-hl",
     "code": "https://github.com/HHFBM/jepa-hl",
     "evidence": "code",
+    "tie": "named",
     "note": "The program is told which task is running."
   },
   {
     "id": "five-tang-4868",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5729,8 +5848,10 @@
     "trials": 1000,
     "bytes": 4868,
     "date": "2026-12-29",
+    "time": "2026-12-29T16:29Z",
     "source": "https://x.com/ZenghaoTang/status/2137949095679443322",
     "evidence": "post",
+    "tie": "cited",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "100% standard, 100% shifted",
@@ -5741,6 +5862,7 @@
     "id": "five-gao-4918",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5750,10 +5872,12 @@
     "origin": "third-party",
     "bytes": 4918,
     "date": "2026-12-29",
+    "time": "2026-12-29T09:59Z",
     "source": "https://gaoypeng.github.io/code-solve-jepa/",
     "post": "https://x.com/GaoYipeng/status/2137851072702255502",
     "code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "Earbud task 96.67% standard, 96% shifted, the rest 100%",
@@ -5764,6 +5888,7 @@
     "id": "five-lonietzzz-4948",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5776,10 +5901,12 @@
     "trials": 6000,
     "bytes": 4948,
     "date": "2026-12-29",
+    "time": "2026-12-29T09:01Z",
     "source": "https://github.com/ziangit/5kb-robot",
     "post": "https://x.com/lonietzzz/status/2137836300619370619",
     "code": "https://github.com/ziangit/5kb-robot",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "Listed as fully solved",
@@ -5791,6 +5918,7 @@
     "id": "five-wang-4999",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5806,12 +5934,14 @@
     "source": "https://github.com/weivwang/camera-only-arms",
     "code": "https://github.com/weivwang/camera-only-arms",
     "evidence": "code",
+    "tie": "cited",
     "note": "2,487 of 2,500."
   },
   {
     "id": "five-cai-5081",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5823,16 +5953,19 @@
     "trials": 5000,
     "bytes": 5081,
     "date": "2026-12-30",
+    "time": "2026-12-30T08:30Z",
     "source": "https://github.com/copula-lab/intact-zero-hl",
     "post": "https://x.com/JiarenCai/status/2138191007573536931",
     "code": "https://github.com/copula-lab/intact-zero-hl",
     "evidence": "code",
+    "tie": "named",
     "note": "The first version, 5,099 bytes, failed the recheck when the cube was moved. This is the fixed version."
   },
   {
     "id": "five-yuer-5100",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5844,13 +5977,16 @@
     "trials": 1000,
     "bytes": 5100,
     "date": "2026-12-30",
+    "time": "2026-12-30T04:15Z",
     "source": "https://x.com/mylanyuer/status/2138126863172247586",
-    "evidence": "post"
+    "evidence": "post",
+    "tie": "named"
   },
   {
     "id": "five-li-6287",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5862,10 +5998,12 @@
     "trials": 500,
     "bytes": 6287,
     "date": "2026-12-29",
+    "time": "2026-12-29T16:28Z",
     "source": "https://github.com/CoreSheep/code-to-jepa-without-nn",
     "post": "https://x.com/jiufeng0924/status/2137948968050975193",
     "code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
     "evidence": "code",
+    "tie": "named",
     "recheck": {
       "by": "Jiayi Weng",
       "result": "Listed as fully solved",
@@ -5877,6 +6015,7 @@
     "id": "five-deng-12kb",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5887,14 +6026,17 @@
     "model": "Claude",
     "trials": 2500,
     "date": "2026-12-29",
+    "time": "2026-12-29T10:54Z",
     "source": "https://x.com/Luckystrik59211/status/2137864788151808078",
     "evidence": "post",
+    "tie": "named",
     "note": "About 12 KB. Five tasks with 500 fresh seeds each: 100, 99.2, 99.8, 100 and 100%."
   },
   {
     "id": "five-demoparty-26071",
     "task": "Five-task two-arm challenge",
     "domain": "robotics",
+    "track": "jepa",
     "suite": "five-tasks",
     "metric": "Success over all reported trials",
     "unit": "%",
@@ -5905,10 +6047,682 @@
     "input": "RGB",
     "trials": 1200,
     "date": "2026-12-30",
+    "time": "2026-12-30T13:59Z",
     "source": "https://cheng-haha.github.io/DemoParty/",
     "post": "https://x.com/z_code68632/status/2138273722075418943",
     "code": "https://github.com/cheng-haha/DemoParty",
     "evidence": "code",
+    "tie": "named",
     "note": "About 26 KB. Four tasks, two simulated YAM arms, including random geometry."
+  },
+  {
+    "id": "hand-pen-1000",
+    "task": "Pen spinning, 1,000 bytes",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 1,024 drops",
+    "unit": "%",
+    "direction": "higher",
+    "score": 94.0,
+    "baselines": [
+      {
+        "name": "Weng's 365-byte program, same drops",
+        "score": 87.8,
+        "kind": "program"
+      }
+    ],
+    "by": "bingj1e",
+    "origin": "third-party",
+    "input": "One look at the pen",
+    "trials": 1024,
+    "bytes": 1000,
+    "date": "2026-12-30",
+    "source": "https://github.com/Trinkle23897/beating-neural-nets/pull/22",
+    "code": "https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/1000b.py",
+    "evidence": "code",
+    "tie": "named",
+    "note": "963 of 1,024, against 899 for the original on the same drops. The fingers reach for the falling pen first."
+  },
+  {
+    "id": "hand-rulf",
+    "task": "Pen spinning, both pen sizes",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, blind starts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.61,
+    "by": "AmingIn_AI",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "cost": "About $1.53 of model proposals",
+    "date": "2026-12-30",
+    "source": "https://rulf.dev/",
+    "post": "https://x.com/aming_inAI/status/2138297005453582754",
+    "code": "https://github.com/amingclawdev/rulf-pen",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Six rounds of revision. The controller previews its moves in a second simulator.",
+    "caveat": "It reads the full simulator state. The original task gives one noisy look at the pen."
+  },
+  {
+    "id": "hand-rehearsal",
+    "task": "Pen spinning with a short rehearsal",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 256 fresh drops",
+    "unit": "%",
+    "direction": "higher",
+    "score": 94.14,
+    "baselines": [
+      {
+        "name": "Weng's 365-byte program, same drops",
+        "score": 86.72,
+        "kind": "program"
+      }
+    ],
+    "by": "ArtificialZeng",
+    "origin": "third-party",
+    "input": "One look at the pen",
+    "trials": 256,
+    "date": "2026-12-30",
+    "source": "https://github.com/ArtificialZeng/PenRehearsal",
+    "code": "https://github.com/ArtificialZeng/PenRehearsal",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "241 of 256. It tests a few time shifts in a simulator before moving. On Weng's own 128 drops the gain is 111 to 114, which is inconclusive."
+  },
+  {
+    "id": "hand-smooth",
+    "task": "Pen spinning with weak motors",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, force cap of 1 N·m",
+    "unit": "%",
+    "direction": "higher",
+    "score": 89.1,
+    "baselines": [
+      {
+        "name": "Weng's 365-byte program, same cap",
+        "score": 14.8,
+        "kind": "program"
+      }
+    ],
+    "by": "Christopher Bryan",
+    "origin": "third-party",
+    "input": "One look at the pen",
+    "trials": 128,
+    "date": "2026-12-30",
+    "source": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation",
+    "code": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "Smoother steps between the same eight poses.",
+    "caveat": "The gain is specific to this cap. At 0.75 N·m every version fails, and at 1.25 N·m all do well."
+  },
+  {
+    "id": "hand-eason",
+    "task": "Pen spinning, own hand model",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 100 drops",
+    "unit": "%",
+    "direction": "higher",
+    "score": 54,
+    "by": "Eason1201",
+    "origin": "third-party",
+    "input": "Pen state",
+    "trials": 100,
+    "date": "2026-12-30",
+    "source": "https://github.com/Eason1201/heuristic-learning",
+    "code": "https://github.com/Eason1201/heuristic-learning",
+    "evidence": "code",
+    "tie": "named",
+    "note": "71.6% when the pen falls within ±15° and 18.2% within ±90°."
+  },
+  {
+    "id": "hand-revo3-103",
+    "task": "Ball rotation, BrainCo Revo3",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Turns in 20 s",
+    "direction": "higher",
+    "score": 5.74,
+    "by": "Lixin Xu",
+    "origin": "third-party",
+    "input": "Clock only",
+    "bytes": 103,
+    "date": "2026-12-27",
+    "source": "https://github.com/DavidLXu/revo3-heuristic-learning",
+    "post": "https://x.com/davidxulixin/status/2137312305897746728",
+    "code": "https://github.com/DavidLXu/revo3-heuristic-learning",
+    "evidence": "code",
+    "tie": "named",
+    "note": "It also survives 10 of 10 starts moved by up to 3 mm."
+  },
+  {
+    "id": "hand-revo3-91",
+    "task": "Ball rotation, BrainCo Revo3",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 10 shifted starts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "zirui",
+    "origin": "third-party",
+    "input": "Clock only",
+    "trials": 10,
+    "bytes": 91,
+    "date": "2026-12-30",
+    "source": "https://github.com/zirui/evocode",
+    "code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/controller.py",
+    "evidence": "code",
+    "tie": "named",
+    "note": "10.30 to 12.28 turns per trial, by its own count."
+  },
+  {
+    "id": "hand-wuji-pinky",
+    "task": "Two balls circling in a Wuji hand",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 60 s",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.63,
+    "by": "dipsy",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Two finger angles",
+    "trials": 512,
+    "bytes": 208,
+    "date": "2026-12-29",
+    "source": "https://github.com/ImDipsy/heuristic-hands",
+    "post": "https://x.com/DipsyXavier/status/2137858501645148417",
+    "code": "https://github.com/ImDipsy/heuristic-hands",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "505 of 512. Reading two little-finger joints fixes most of the misses of the clock version."
+  },
+  {
+    "id": "hand-wuji-clock",
+    "task": "Two balls circling in a Wuji hand",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 60 s",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.51,
+    "by": "dipsy",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Clock only",
+    "trials": 512,
+    "bytes": 144,
+    "date": "2026-12-29",
+    "source": "https://github.com/ImDipsy/heuristic-hands",
+    "post": "https://x.com/DipsyXavier/status/2137858501645148417",
+    "code": "https://github.com/ImDipsy/heuristic-hands",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "489 of 512."
+  },
+  {
+    "id": "hand-wuji-lite",
+    "task": "Die flipping in a Wuji hand",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 6 s",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.48,
+    "by": "dipsy",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Clock only",
+    "trials": 256,
+    "bytes": 171,
+    "date": "2026-12-29",
+    "source": "https://github.com/ImDipsy/heuristic-hands",
+    "post": "https://x.com/DipsyXavier/status/2137858501645148417",
+    "code": "https://github.com/ImDipsy/heuristic-hands",
+    "evidence": "code",
+    "tie": "cited"
+  },
+  {
+    "id": "hand-wuji-paced",
+    "task": "Die flipping, nine ordered stops",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Success, 6 s",
+    "unit": "%",
+    "direction": "higher",
+    "score": 89.84,
+    "by": "dipsy",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Clock only",
+    "trials": 256,
+    "bytes": 218,
+    "date": "2026-12-29",
+    "source": "https://github.com/ImDipsy/heuristic-hands",
+    "post": "https://x.com/DipsyXavier/status/2137858501645148417",
+    "code": "https://github.com/ImDipsy/heuristic-hands",
+    "evidence": "code",
+    "tie": "cited"
+  },
+  {
+    "id": "hand-walnuts",
+    "task": "Two walnuts in a Wuji hand",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Swaps in 14.58 s",
+    "direction": "higher",
+    "score": 10,
+    "by": "meowsu24",
+    "origin": "third-party",
+    "bytes": 453,
+    "date": "2026-12-30",
+    "source": "https://x.com/meowsu24/status/2138305959101604222",
+    "evidence": "post",
+    "tie": "named"
+  },
+  {
+    "id": "hand-cup",
+    "task": "Catch and hold a cup",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Still held after 60 s",
+    "unit": "%",
+    "direction": "higher",
+    "score": 62.5,
+    "by": "DragonY",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "One look at the cup",
+    "bytes": 137,
+    "date": "2026-12-30",
+    "source": "https://x.com/DragonY_Y/status/2138116008275771816",
+    "evidence": "post",
+    "tie": "named",
+    "note": "92.2% are still held after 5 seconds."
+  },
+  {
+    "id": "hand-real-cube",
+    "task": "Cube reorientation on a real hand",
+    "domain": "robotics",
+    "track": "hands",
+    "suite": "hands",
+    "metric": "Overall success, at least",
+    "unit": "%",
+    "direction": "higher",
+    "score": 90,
+    "by": "Tingxuan Leng",
+    "origin": "third-party",
+    "input": "Cube orientation",
+    "hardware": true,
+    "size": "14 MB",
+    "date": "2026-12-30",
+    "source": "https://x.com/lengtx20/status/2138098344660754743",
+    "post": "https://x.com/lengtx20/status/2138098347760115882",
+    "evidence": "post",
+    "tie": "named",
+    "note": "The author reports more than 90%. At 14 MB it is about as good as a PPO policy, and most of the size is a lookup table."
+  },
+  {
+    "id": "five-toutou-3633",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "track": "jepa",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Toutou035",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "RGB",
+    "trials": 1000,
+    "bytes": 3633,
+    "date": "2026-12-30",
+    "time": "2026-12-30T11:58Z",
+    "source": "https://x.com/Toutou035/status/2138243389007298723",
+    "evidence": "post",
+    "tie": "named"
+  },
+  {
+    "id": "five-richard-4897",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "track": "jepa",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Richardafcs",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "trials": 10000,
+    "bytes": 4897,
+    "date": "2026-12-31",
+    "source": "https://github.com/Richardafcs/control-challenges",
+    "code": "https://github.com/Richardafcs/control-challenges/tree/main/jepa-4plus1",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "Each of 5,000 starts was run twice, once with every object moved by 5 mm."
+  },
+  {
+    "id": "five-miss-4740",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "track": "jepa",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Misakago",
+    "origin": "third-party",
+    "model": "Codex",
+    "input": "RGB",
+    "trials": 50000,
+    "bytes": 4740,
+    "date": "2026-12-31",
+    "source": "https://github.com/Misakago/make-it-miss",
+    "code": "https://github.com/Misakago/make-it-miss/blob/main/five/frontier/policy.py",
+    "evidence": "code",
+    "tie": "named",
+    "note": "5,000 standard and 5,000 shifted starts on each task. The author publishes the failures too: painting two dots on the earbuds stopped an earlier version completely."
+  },
+  {
+    "id": "five-kori-5035",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "track": "jepa",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "BIGPINE6000",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "trials": 1500,
+    "bytes": 5035,
+    "date": "2026-12-30",
+    "time": "2026-12-30T09:50Z",
+    "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments",
+    "post": "https://x.com/ShuaizhiC54843/status/2138211236999512437",
+    "code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/tree/main/five",
+    "evidence": "code",
+    "tie": "named"
+  },
+  {
+    "id": "five-hrm",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "track": "jepa",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.2,
+    "by": "hrm-666",
+    "origin": "third-party",
+    "input": "RGB-D",
+    "trials": 250,
+    "date": "2026-12-30",
+    "source": "https://github.com/hrm-666/heuristic-piper",
+    "code": "https://github.com/hrm-666/heuristic-piper",
+    "evidence": "code",
+    "tie": "named",
+    "note": "In Isaac Sim, about 10 KB. Both failures were on the letters."
+  },
+  {
+    "id": "walk-r1-real",
+    "task": "Unitree R1 dances (real robot)",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Dances finished",
+    "unit": "%",
+    "direction": "higher",
+    "score": 46.2,
+    "by": "Jiahui Lei",
+    "origin": "third-party",
+    "input": "Joints and IMU",
+    "trials": 26,
+    "hardware": true,
+    "date": "2026-12-30",
+    "source": "https://jiahuilei.com/blog/heuristic-mimic/",
+    "post": "https://x.com/JiahuiLei1998/status/2138340814963290158",
+    "code": "https://github.com/JiahuiLei/Heuristic-Mimic",
+    "evidence": "code",
+    "tie": "named",
+    "note": "12 of 26. All four dances finish in simulation. One of them failed both times on the robot."
+  },
+  {
+    "id": "walk-g1-dance-real",
+    "task": "Unitree G1 dance, feet planted (real robot)",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Dances finished",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Huy-Quang Dao",
+    "origin": "third-party",
+    "input": "Body lean and drift",
+    "trials": 2,
+    "hardware": true,
+    "date": "2026-12-30",
+    "source": "https://github.com/Huy-Quang-Dao/codeTrack",
+    "post": "https://x.com/QuangHuyDao2203/status/2138238232618054138",
+    "code": "https://github.com/Huy-Quang-Dao/codeTrack",
+    "evidence": "code",
+    "tie": "named",
+    "note": "2 of 2 on the robot and 70 of 70 in simulation, found in 23 logged rounds.",
+    "caveat": "No stepping yet. A separate trained policy keeps the robot standing before and after the dance."
+  },
+  {
+    "id": "walk-elf3",
+    "task": "ELF3 humanoid walking",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Success, 48 unseen flat starts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 56.2,
+    "by": "BXI Robotics",
+    "origin": "third-party",
+    "model": "Codex",
+    "input": "Joints and IMU",
+    "trials": 48,
+    "bytes": 14941,
+    "date": "2026-12-31",
+    "source": "https://github.com/MineSunshineone/elf3-heuristic-learning",
+    "post": "https://x.com/bxirobotics/status/2138470115851276326",
+    "code": "https://github.com/MineSunshineone/elf3-heuristic-learning",
+    "evidence": "code",
+    "tie": "named",
+    "note": "27 of 48 in simulation, after about 3 hours of work. The team also shows it on the 43 kg robot, with a person holding on and the final fall left in."
+  },
+  {
+    "id": "walk-977",
+    "task": "Many legged robots, one program",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Walks passed, 1,040 tests",
+    "unit": "%",
+    "direction": "higher",
+    "score": 88.4,
+    "by": "Optimax14",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "input": "Simulator state",
+    "trials": 1040,
+    "bytes": 977,
+    "date": "2026-12-31",
+    "source": "https://github.com/Optimax14/robotics-in-977-bytes",
+    "code": "https://github.com/Optimax14/robotics-in-977-bytes",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "919 of 1,040. It was tuned on six robots. Of 18 it had never seen, 10 walked.",
+    "caveat": "The simulator gives it perfect state and an exact model of the robot."
+  },
+  {
+    "id": "walk-dhav-994",
+    "task": "DHAV-1 quadruped, pushes while trotting",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Stayed upright, 72 pushes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Nimesh Khandelwal",
+    "origin": "third-party",
+    "trials": 72,
+    "bytes": 994,
+    "date": "2026-12-30",
+    "source": "https://x.com/nimesh6798/status/2138213731415052406",
+    "evidence": "post",
+    "tie": "named",
+    "note": "Pushes of up to 105 N for 100 ms, at up to 1.18 m/s, in simulation."
+  },
+  {
+    "id": "walk-go2",
+    "task": "Unitree Go2, walk two metres and stop",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Success, 100 pushed starts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "Timed gait without feedback",
+        "score": 24,
+        "kind": "program"
+      }
+    ],
+    "by": "Angrycain",
+    "origin": "third-party",
+    "model": "Codex",
+    "input": "Estimated pose",
+    "trials": 100,
+    "date": "2026-12-31",
+    "source": "https://github.com/Angrycain/heuristic-learning-go2",
+    "code": "https://github.com/Angrycain/heuristic-learning-go2",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Simulation only. A steadily drifting position sensor still defeats it."
+  },
+  {
+    "id": "walk-g1-push",
+    "task": "Unitree G1, pushes in mid-stride",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Survived, 64 double pushes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "trials": 64,
+    "lines": 95,
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Walks at 1.98 m/s. A larger version finished 32 of 32 unseen obstacle courses."
+  },
+  {
+    "id": "walk-14-humanoids",
+    "task": "Motion tracking on 14 humanoids, one program",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Runs finished, 12 unseen motions",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.2,
+    "by": "Fengze Xie, Yuyang Wang, Yisong Yue",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Joints and one IMU",
+    "trials": 840,
+    "size": "94 KB",
+    "date": "2026-12-31",
+    "source": "https://fxxie2.github.io/cbwbt_blog/cross.html",
+    "post": "https://x.com/www1162506/status/2138538092785185204",
+    "code": "https://github.com/fxxie2/cbwbt_blog",
+    "evidence": "code",
+    "tie": "named",
+    "note": "833 of 840, and 237 of 240 on four robots it was not developed with. Simulation only."
+  },
+  {
+    "id": "walk-boneseed",
+    "task": "Unitree G1, 129,514 human motions",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Motions completed",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.75,
+    "by": "Zichong Meng",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Joints and gravity",
+    "trials": 129514,
+    "date": "2026-12-31",
+    "source": "https://github.com/cr8br0ze/heuristic-humanoid",
+    "post": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
+    "code": "https://github.com/cr8br0ze/heuristic-humanoid",
+    "evidence": "code",
+    "tie": "cited",
+    "note": "About 8 hours of agent time. Simulation only.",
+    "caveat": "The motions were available during development."
+  },
+  {
+    "id": "walk-biped-282",
+    "task": "Small biped on floor, ice and slopes",
+    "domain": "control",
+    "track": "locomotion",
+    "suite": "locomotion",
+    "metric": "Distance in 30 s",
+    "unit": "m",
+    "direction": "higher",
+    "score": 24.19,
+    "by": "Tianyu Fan",
+    "origin": "third-party",
+    "bytes": 282,
+    "date": "2026-12-28",
+    "source": "https://x.com/t1anyufan/status/2137491374723526788",
+    "evidence": "post",
+    "tie": "cited",
+    "note": "One continuous run without a fall."
   }
 ]

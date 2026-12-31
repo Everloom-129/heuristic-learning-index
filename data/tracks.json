@@ -1,0 +1,49 @@
+{
+ "hands": {
+  "cta": ["Drop the pen", "落一次笔试试"],
+  "title": ["Dexterous hands", "灵巧手"],
+  "lede": ["Unitree trained a network to spin a pen. A day later Jiayi Weng posted 365 bytes of Python that catch a falling pen and keep it spinning. Others took it to balls, dice, walnuts and cups.", "宇树训练了一个会转笔的网络。一天之内，翁家翌发出 365 字节的 Python，接住下落的笔并一直转下去。随后大家又用它盘球、翻骰子、盘核桃、接水杯。"],
+  "origin": {"text": ["Jiayi Weng, Dec 29", "翁家翌，12 月 29 日"], "url": "https://x.com/Trinkle23897/status/2137789994047852852"},
+  "rules": [["The pen task", "转笔任务"], ["The pen falls from a random height and angle onto an open hand.", "笔从随机高度和角度落到摊开的手上。"], ["The hand gets one noisy look at the pen as it is released, and nothing after that.", "松笔时给手一次带噪声的观测，之后什么都不再给。"], ["It must keep the pen off the floor for 60 seconds and turn it at least 10 times.", "60 秒内笔不能落地，并且至少转 10 圈。"]],
+  "play": [
+   {"name": "DexCuber", "by": "8august8", "url": "https://8august8.github.io/dexcuber/", "what": ["Two hands solve your scrambled cube.", "两只手还原你打乱的魔方。"]},
+   {"name": "Rulf Pen Lab", "by": "AmingIn_AI", "url": "https://rulf.dev/lab/", "what": ["Watch a missed catch get saved.", "看它把没接稳的笔救回来。"]},
+   {"name": "Awesome Heuristic Learning", "by": "LV-Robotics-Lab", "url": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/", "what": ["Many hands in the browser.", "浏览器里的多款灵巧手演示。"]}
+  ]
+ },
+ "jepa": {
+  "cta": ["Beat its aim", "和它比准头"],
+  "title": ["Solved JEPA", "Solved JEPA"],
+  "lede": ["A robot team showed five two-arm tasks done by an 18M network. Jiayi Weng replied that about 5 KB of code could do them all, at 99%, with no demonstrations. The entries started arriving within hours.", "有团队展示了用 1800 万参数网络完成的五个双臂任务。翁家翌回应：大约 5 KB 代码就能全部做到，成功率 99% 以上，不需要示教。几小时后作业就陆续交上来了。"],
+  "origin": {"text": ["Jiayi Weng, Dec 29", "翁家翌，12 月 29 日"], "url": "https://x.com/Trinkle23897/status/2137792253796175998"},
+  "start": "2026-12-29T06:06Z",
+  "rules": [["The five tasks", "五个任务"], ["Arrange the letters J, E, P, A.", "把字母摆成 J、E、P、A。"], ["Do it again while someone pushes a letter away.", "再摆一次，途中有人推走字母。"], ["Turn one layer of a puzzle cube.", "把魔方的一层转 90 度。"], ["Put marker pens into a cup.", "把白板笔插进杯子。"], ["Seat an earbud in its case and close the lid.", "把耳机放回充电盒并合上盖子。"], ["Everyone built their own simulator, so compare sizes with care and success rates with more care.", "大家的仿真环境都是自己搭的，比字节数要谨慎，比成功率更要谨慎。"]],
+  "play": [
+   {"name": "INTACT-Zero-HL", "by": "Copula Lab", "url": "https://intact-zero-hl.public-pages.copulaai.com/", "what": ["Move the letters and watch the arms cope.", "拖动字母，看机械臂怎么应对。"]},
+   {"name": "Heuristic-JEPA 3D", "by": "Erwin", "url": "https://jepa.erwinwu.cc/", "what": ["Spell your own word.", "拼你自己的单词。"]},
+   {"name": "Make It Miss", "by": "Misakago", "url": "https://make-it-miss.togetherconsider.workers.dev/five/", "what": ["Repaint the earbuds until it fails.", "给耳机改颜色，直到它失败。"]},
+   {"name": "DemoParty", "by": "code_z", "url": "https://cheng-haha.github.io/DemoParty/", "what": ["Interrupt two arms mid-grasp.", "在抓取途中打断两条机械臂。"]}
+  ]
+ },
+ "locomotion": {
+  "cta": ["Write a walking rule", "写一条走路规则"],
+  "title": ["Locomotion", "行走"],
+  "lede": ["The newest challenge asks for a real robot that walks with no neural network anywhere in the loop. Simulation is crowded. The real floor is nearly empty.", "最新的挑战：让真实机器人走起来，整个控制回路里没有神经网络。仿真里已经很热闹，真实地面上还几乎没人。"],
+  "origin": {"text": ["Jiayi Weng, Dec 30", "翁家翌，12 月 30 日"], "url": "https://x.com/Trinkle23897/status/2138391328027443515"},
+  "bar": {
+   "columns": [["Real robot on video", "真机视频"], ["No neural net at all", "完全没有网络"], ["Code is public", "代码公开"], ["10 or more trials", "至少 10 次试验"], ["90% success", "成功率 90%"]],
+   "rows": [
+    {"id": "walk-r1-real", "name": ["Unitree R1, four dances", "宇树 R1，四支舞"], "cells": ["yes", "yes", "yes", ["yes", "26"], ["no", "46%"]]},
+    {"id": "walk-g1-dance-real", "name": ["Unitree G1, one dance, feet planted", "宇树 G1，一支舞，双脚不离地"], "cells": ["yes", ["part", "standing uses one", "站立用了网络"], "yes", ["no", "2"], ["part", "2 of 2", "2/2"]]},
+    {"id": "walk-elf3", "name": ["BXI ELF3, walking", "BXI ELF3，步行"], "cells": [["part", "a person holds on", "有人扶着"], "yes", "yes", ["no", "none reported", "未报告"], ["no", "none reported", "未报告"]]}
+   ]
+  },
+  "rules": [["What the challenge asks for", "挑战要求"], ["A real robot, on video, with nobody steering it.", "真机视频，背后没有人遥控。"], ["No neural network for walking, including the one the maker ships. Motor control and state estimation are fine.", "行走部分不能用神经网络，厂家自带的也不行。电机控制和状态估计可以用。"], ["A language model anyone can use, and a record of how the code changed after each failure.", "使用公开可用的大模型，并给出每次失败后代码如何修改的记录。"], ["Open code for the policy, the simulator and the test.", "公开策略、仿真环境和评测代码。"], ["At least 10 separate trials from random starts, 90% success, failures included.", "随机初始条件下至少 10 次独立测试，成功率 90%，失败也要公布。"], ["Two extra numbers: success on the first try from simulation, and how many fixes the real robot needed.", "另记两个数字：仿真直接上真机的成功率，以及根据真机反馈改了几次。"]],
+  "play": [
+   {"name": "G1 in 816 bytes", "by": "Lixin Xu", "url": "https://davidlxu.github.io/g1-heuristic-learning/", "what": ["Steer a humanoid with the arrow keys.", "用方向键操控人形机器人。"]},
+   {"name": "O1 on stairs", "by": "hangtianxia", "url": "https://hangtianxia.github.io/O1-Heuristic-Learning/", "what": ["Sixteen courses, falls included.", "16 种地形，摔倒也保留。"]},
+   {"name": "Zero-NN Humanoid", "by": "ottoctrl", "url": "https://ottoctrl.github.io/zero-nn-humanoid/", "what": ["Blind parkour and getting up again.", "盲走障碍和倒地起身。"]},
+   {"name": "14 humanoids, one program", "by": "Fengze Xie et al.", "url": "https://fxxie2.github.io/cbwbt_blog/cross.html", "what": ["The same code on every body.", "同一份代码，不同的身体。"]}
+  ]
+ }
+}

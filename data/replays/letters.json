@@ -1,0 +1,62 @@
+{
+ "fps": 12.5,
+ "scale": 0.0001,
+ "qscale": 3.3333333333333335e-05,
+ "letters": "JEPA",
+ "runs": [
+  {
+   "name": "jepa",
+   "frames": 297,
+   "looks": [
+    0.0,
+    1.27,
+    6.38,
+    12.32,
+    17.25,
+    21.86,
+    22.79
+   ],
+   "cams": [
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "seconds": 23.72,
+   "worst_mm": 2.3,
+   "success": true
+  },
+  {
+   "name": "jepa_perturbation",
+   "frames": 371,
+   "looks": [
+    0.0,
+    1.26,
+    6.4,
+    12.52,
+    17.39,
+    22.14,
+    23.59,
+    28.64
+   ],
+   "cams": [
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0
+   ],
+   "seconds": 29.568,
+   "worst_mm": 2.35,
+   "success": true
+  }
+ ],
+ "about": "Letter poses recorded by the author from the 1,593-byte RGB policy in MuJoCo. MIT License, Copyright (c) 2026 YQ (jiayaoqijia).",
+ "source": "https://github.com/jiayaoqijia/jepa-rgb"
+}

@@ -3,6 +3,10 @@ description: Share a heuristic learning result, good or bad
 title: "Result: "
 labels: [new result]
 body:
+  - type: dropdown
+    id: track
+    attributes: {label: Track, options: [Dexterous hands, Solved JEPA, Locomotion, Something else]}
+    validations: {required: true}
   - type: input
     id: task
     attributes: {label: Task or dataset, placeholder: CIFAR-10}
@@ -31,6 +35,9 @@ body:
   - type: input
     id: date
     attributes: {label: Date published, placeholder: "2027-01-02"}
+  - type: input
+    id: robot
+    attributes: {label: Real robot or simulation, placeholder: "Real robot, 12 of 15 trials"}
   - type: textarea
     id: caveats
     attributes: {label: What should readers know?, description: Test protocol, tuning on the test set, differences from the baseline setup.}
@@ -40,4 +47,5 @@ body:
       label: Checks
       options:
         - {label: The program that makes the prediction contains no neural network., required: true}
+        - {label: The source names heuristic learning or builds on Jiayi Weng's posts., required: true}
         - {label: The numbers appear in the linked source., required: true}
