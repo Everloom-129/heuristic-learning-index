@@ -1,0 +1,5914 @@
+[
+  {
+    "id": "weng-imagenet-63",
+    "task": "ImageNet-1K",
+    "domain": "vision",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 66.0,
+    "baselines": [
+      {
+        "name": "ResNet-18 (TorchVision)",
+        "score": 69.8,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1512.03385"
+      },
+      {
+        "name": "AlexNet (TorchVision)",
+        "score": 56.5,
+        "kind": "neural",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "lines": 237,
+    "size": "62.2 MiB of fitted weights",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
+    "evidence": "code",
+    "recheck": {
+      "by": "Shenton Yan",
+      "result": "65.984% in an independent replication",
+      "url": "https://github.com/shentonyan/heuristic-learning-imagenet"
+    },
+    "note": "Fisher vectors plus closed-form ridge regression, chosen by the agent. Top-5 is 83.9%, against 79.1% for AlexNet and 89.1% for ResNet-18. 50,000 official validation images."
+  },
+  {
+    "id": "weng-imagenet-62",
+    "task": "ImageNet-1K",
+    "domain": "vision",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 59.3,
+    "baselines": [
+      {
+        "name": "ResNet-18 (TorchVision)",
+        "score": 69.8,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1512.03385"
+      },
+      {
+        "name": "AlexNet (TorchVision)",
+        "score": 56.5,
+        "kind": "neural",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.2 Astra",
+    "size": "62.3 MiB of fitted weights",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
+    "evidence": "code",
+    "note": "The same task given to the previous model. It also chose Fisher vectors and ridge regression. Top-5 is 79.5%."
+  },
+  {
+    "id": "weng-fashion-mnist",
+    "task": "Fashion-MNIST",
+    "domain": "vision",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 93.61,
+    "baselines": [
+      {
+        "name": "CNN from scratch",
+        "score": 94.77,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-beyond-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks",
+    "evidence": "code",
+    "note": "Fisher vectors plus ridge against a CNN. Both were trained from scratch on the same data."
+  },
+  {
+    "id": "weng-omniglot",
+    "task": "Omniglot, 20-way one-shot",
+    "domain": "vision",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 90.0,
+    "baselines": [
+      {
+        "name": "CNN from scratch",
+        "score": 93.25,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-beyond-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks",
+    "evidence": "code",
+    "note": "Fisher vectors plus ridge against a CNN. Both were trained from scratch on the same data."
+  },
+  {
+    "id": "weng-camvid",
+    "task": "CamVid street segmentation",
+    "domain": "vision",
+    "metric": "mIoU",
+    "direction": "higher",
+    "score": 45.1,
+    "baselines": [
+      {
+        "name": "CNN from scratch",
+        "score": 55.2,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-beyond-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks",
+    "evidence": "code",
+    "note": "Fisher vectors plus ridge against a CNN. Both were trained from scratch on the same data."
+  },
+  {
+    "id": "weng-nyuv2",
+    "task": "NYU Depth V2, monocular depth",
+    "domain": "vision",
+    "metric": "Mean per-image RMSE",
+    "unit": "m",
+    "direction": "lower",
+    "score": 0.83,
+    "baselines": [
+      {
+        "name": "CNN from scratch",
+        "score": 0.71,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-beyond-imagenet",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks",
+    "evidence": "code",
+    "note": "Fisher vectors plus ridge against a CNN. Both were trained from scratch on the same data."
+  },
+  {
+    "id": "weng-cifar100-79mb",
+    "task": "CIFAR-100",
+    "domain": "vision",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 79.66,
+    "baselines": [
+      {
+        "name": "PyramidNet + ShakeDrop, AutoAugment + SAM",
+        "score": 89.7,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2010.01412"
+      },
+      {
+        "name": "Wide ResNet-28-10, dropout",
+        "score": 81.15,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1605.07146"
+      },
+      {
+        "name": "ResNet-164, pre-activation",
+        "score": 75.67,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1603.05027"
+      },
+      {
+        "name": "ResNet-20",
+        "score": 69.06,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1910.10699"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "bytes": 79925292,
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-cifar100",
+    "post": "https://x.com/Trinkle23897/status/2137075352849789240",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
+    "evidence": "code",
+    "note": "This version stores the training images and computes similarities at run time. It peaked at 41.2 GiB of RAM on the full test."
+  },
+  {
+    "id": "weng-cifar100-1mb",
+    "task": "CIFAR-100, rules only",
+    "domain": "vision",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 72.07,
+    "baselines": [
+      {
+        "name": "PyramidNet + ShakeDrop, AutoAugment + SAM",
+        "score": 89.7,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2010.01412"
+      },
+      {
+        "name": "Wide ResNet-28-10, dropout",
+        "score": 81.15,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1605.07146"
+      },
+      {
+        "name": "ResNet-164, pre-activation",
+        "score": 75.67,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1603.05027"
+      },
+      {
+        "name": "ResNet-20",
+        "score": 69.06,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1910.10699"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "bytes": 1624148,
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-cifar100",
+    "post": "https://x.com/Trinkle23897/status/2137075352849789240",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
+    "evidence": "code",
+    "note": "Code and learned rules, no imports and no stored training images."
+  },
+  {
+    "id": "weng-go-63-pachi",
+    "task": "19×19 Go vs Pachi 500",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 75.0,
+    "baselines": [
+      {
+        "name": "Pachi 500 (even match)",
+        "score": 50,
+        "kind": "engine"
+      },
+      {
+        "name": "GPT-6.3 Astra choosing the moves itself",
+        "score": 18.75,
+        "kind": "llm"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "lines": 2000,
+    "size": "34.9 MiB of tables learned from self-play",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "384 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move. The LLM playing directly won 6 of 32."
+  },
+  {
+    "id": "weng-go-63-gnu",
+    "task": "19×19 Go vs GNU Go 10",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 54.5,
+    "baselines": [
+      {
+        "name": "GNU Go 10 (even match)",
+        "score": 50,
+        "kind": "engine"
+      },
+      {
+        "name": "GPT-6.3 Astra choosing the moves itself",
+        "score": 18.75,
+        "kind": "llm"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "lines": 2000,
+    "size": "34.9 MiB of tables learned from self-play",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "279 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move. The LLM playing directly won 6 of 32."
+  },
+  {
+    "id": "weng-go-63-katago",
+    "task": "19×19 Go vs KataGo S65M, 1 visit",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 12.5,
+    "baselines": [
+      {
+        "name": "KataGo S65M, 1 visit (even match)",
+        "score": 50,
+        "kind": "neural"
+      },
+      {
+        "name": "GPT-6.3 Astra choosing the moves itself",
+        "score": 0.0,
+        "kind": "llm"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "lines": 2000,
+    "size": "34.9 MiB of tables learned from self-play",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "64 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move. The LLM playing directly won 0 of 32."
+  },
+  {
+    "id": "weng-go-62-pachi",
+    "task": "19×19 Go vs Pachi 500",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 15.6,
+    "baselines": [
+      {
+        "name": "Pachi 500 (even match)",
+        "score": 50,
+        "kind": "engine"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.2 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "80 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move."
+  },
+  {
+    "id": "weng-go-62-gnu",
+    "task": "19×19 Go vs GNU Go 10",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 15.8,
+    "baselines": [
+      {
+        "name": "GNU Go 10 (even match)",
+        "score": 50,
+        "kind": "engine"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.2 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "81 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move."
+  },
+  {
+    "id": "weng-go-62-katago",
+    "task": "19×19 Go vs KataGo S65M, 1 visit",
+    "domain": "games",
+    "suite": "go-19",
+    "metric": "Win rate, 512 games",
+    "unit": "%",
+    "direction": "higher",
+    "score": 0.6,
+    "baselines": [
+      {
+        "name": "KataGo S65M, 1 visit (even match)",
+        "score": 50,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.2 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "evidence": "code",
+    "note": "3 wins in 512 held-out games after 300 rounds of self-play. The program searches with MCTS, up to 3,072 visits per move."
+  },
+  {
+    "id": "weng-atari-alien",
+    "task": "Atari: Alien",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 138757.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 297638.17,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-amidar",
+    "task": "Atari: Amidar",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 34755.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 29660.08,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-assault",
+    "task": "Atari: Assault",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 22990.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 67212.67,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-asterix",
+    "task": "Atari: Asterix",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 419145.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 991384.42,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-asteroids",
+    "task": "Atari: Asteroids",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 284047.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 150854.61,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-atlantis",
+    "task": "Atari: Atlantis",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 1019458.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 1528841.76,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-bankheist",
+    "task": "Atari: Bank Heist",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 3321.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 23071.5,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-battlezone",
+    "task": "Atari: Battle Zone",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 57419.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 934134.88,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-beamrider",
+    "task": "Atari: Beam Rider",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 122030.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 300509.8,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-berzerk",
+    "task": "Atari: Berzerk",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 46810.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 61507.83,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-bowling",
+    "task": "Atari: Bowling",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 267.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 251.18,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-boxing",
+    "task": "Atari: Boxing",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 100.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 100.0,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-breakout",
+    "task": "Atari: Breakout",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 864.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 790.4,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-centipede",
+    "task": "Atari: Centipede",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 94979.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 412847.86,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-choppercommand",
+    "task": "Atari: Chopper Command",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 41042.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 999900.0,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-crazyclimber",
+    "task": "Atari: Crazy Climber",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 138813.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 565909.85,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-defender",
+    "task": "Atari: Defender",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 357076.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 677642.78,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-demonattack",
+    "task": "Atari: Demon Attack",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 91757.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 143161.44,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-doubledunk",
+    "task": "Atari: Double Dunk",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 23.4,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 23.93,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-enduro",
+    "task": "Atari: Enduro",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 2372.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 2367.71,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-fishingderby",
+    "task": "Atari: Fishing Derby",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 26.1,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 86.97,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-freeway",
+    "task": "Atari: Freeway",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 34.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 32.59,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-frostbite",
+    "task": "Atari: Frostbite",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 504194.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 541280.88,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-gopher",
+    "task": "Atari: Gopher",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 59317.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 117777.08,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-gravitar",
+    "task": "Atari: Gravitar",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 326323.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 19213.96,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-hero",
+    "task": "Atari: Hero",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 1222221.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 114736.26,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-icehockey",
+    "task": "Atari: Ice Hockey",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 19.4,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 63.64,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-jamesbond",
+    "task": "Atari: Jamesbond",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 15321.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 135784.96,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-kangaroo",
+    "task": "Atari: Kangaroo",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 10555.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 24034.16,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-krull",
+    "task": "Atari: Krull",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 12620.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 251997.31,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-kungfumaster",
+    "task": "Atari: Kung Fu Master",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 240043.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 206845.82,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-montezumarevenge",
+    "task": "Atari: Montezuma Revenge",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 389348.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 9352.01,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit. With 25% sticky actions and a longer limit the same player averaged 15,973.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-mspacman",
+    "task": "Atari: Ms Pacman",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 70533.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 63994.44,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-namethisgame",
+    "task": "Atari: Name This Game",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 42685.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 54386.77,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-phoenix",
+    "task": "Atari: Phoenix",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 70703.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 908264.15,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-pitfall",
+    "task": "Atari: Pitfall",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 112000.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 18756.01,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-pong",
+    "task": "Atari: Pong",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 21.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 20.67,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-privateeye",
+    "task": "Atari: Private Eye",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 100800.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 79716.46,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-qbert",
+    "task": "Atari: Qbert",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 146528.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 580328.14,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-riverraid",
+    "task": "Atari: Riverraid",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 61806.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 63318.67,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-roadrunner",
+    "task": "Atari: Road Runner",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 57965.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 243025.8,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-robotank",
+    "task": "Atari: Robotank",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 59.7,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 127.32,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-seaquest",
+    "task": "Atari: Seaquest",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 632103.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 999997.63,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-skiing",
+    "task": "Atari: Skiing",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": -3271.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": -4202.6,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-solaris",
+    "task": "Atari: Solaris",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 17545.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 44199.93,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-spaceinvaders",
+    "task": "Atari: Space Invaders",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 70345.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 48680.86,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-stargunner",
+    "task": "Atari: Star Gunner",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 208784.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 839573.53,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-surround",
+    "task": "Atari: Surround",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 10.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 9.5,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-tennis",
+    "task": "Atari: Tennis",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 24.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 23.84,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-timepilot",
+    "task": "Atari: Time Pilot",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 98277.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 405425.31,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-tutankham",
+    "task": "Atari: Tutankham",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 1603.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 2354.91,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-upndown",
+    "task": "Atari: Up NDown",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 34622.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 623805.73,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-venture",
+    "task": "Atari: Venture",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 12316.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 2623.71,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-videopinball",
+    "task": "Atari: Video Pinball",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 220324.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 992340.74,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-wizardofwor",
+    "task": "Atari: Wizard Of Wor",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 6655.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 157306.41,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-yarsrevenge",
+    "task": "Atari: Yars Revenge",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 656412.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 998532.37,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-atari-zaxxon",
+    "task": "Atari: Zaxxon",
+    "domain": "games",
+    "suite": "atari57",
+    "metric": "Mean game score",
+    "direction": "higher",
+    "score": 20613.0,
+    "baselines": [
+      {
+        "name": "Agent57",
+        "score": 249808.9,
+        "kind": "neural",
+        "url": "https://proceedings.mlr.press/v119/badia20a.html"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-atari",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+    "evidence": "code",
+    "note": "Mean of 31 starts, sticky actions off, 108,000-frame limit.",
+    "caveat": "Agent57 numbers come from its paper. Openings and preprocessing differ."
+  },
+  {
+    "id": "weng-mujoco-ant",
+    "task": "MuJoCo Ant-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 6572.79,
+    "baselines": [
+      {
+        "name": "SAC (medium), Minari checkpoint",
+        "score": 5828.89,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/de5978d34b0118341df2b0a30232c5d2bfcb148e"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-halfcheetah",
+    "task": "MuJoCo HalfCheetah-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 14720.18,
+    "baselines": [
+      {
+        "name": "TQC, Minari checkpoint",
+        "score": 17633.86,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/HalfCheetah-v5-TQC-expert/tree/995505ac89e1a96bec541dfe9ec8bd86b7e46fda"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-hopper",
+    "task": "MuJoCo Hopper-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 3793.77,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 4107.71,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Hopper-v5-SAC-expert/tree/bff2655df9e6bfcafa9edb1aa88cf1541f9ee3af"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-humanoid",
+    "task": "MuJoCo Humanoid-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 9716.81,
+    "baselines": [
+      {
+        "name": "TQC, Minari checkpoint",
+        "score": 10370.1,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Humanoid-v5-TQC-expert/tree/e5a86ffdb70e6f4750f39c0464ac026a8437001a"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-humanoidstandup",
+    "task": "MuJoCo HumanoidStandup-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 393579.08,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 391701.56,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/HumanoidStandup-v5-SAC-expert/tree/a8a03edfc28ef8713f73b3d25445eedd4bbb776d"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-inverteddoublependulum",
+    "task": "MuJoCo InvertedDoublePendulum-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 9359.875,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 9355.98,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/InvertedDoublePendulum-v5-SAC-expert/tree/8e4db31851f6572d16c79f835687b666fdccb9c8"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-invertedpendulum",
+    "task": "MuJoCo InvertedPendulum-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 1000.0,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 1000.0,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/InvertedPendulum-v5-SAC-expert/tree/d67981f53073e6d22908e8a3c793931533ca0bcd"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-pusher",
+    "task": "MuJoCo Pusher-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": -24.747,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": -24.847,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Pusher-v5-SAC-expert/tree/3e103602f3fba3500ee6f21d762c0ff3e94892ff"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-reacher",
+    "task": "MuJoCo Reacher-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": -3.29,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": -3.297,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Reacher-v5-SAC-expert/tree/ad8fadfbe3ab40ce9c1bae5b33641041056b3090"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-swimmer",
+    "task": "MuJoCo Swimmer-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 378.99,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 316.08,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Swimmer-v5-SAC-expert/tree/29200dad4d84ac9dabeff7e329f5b0f2aed19f86"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-mujoco-walker2d",
+    "task": "MuJoCo Walker2d-v5",
+    "domain": "control",
+    "suite": "mujoco-v5",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 7406.5,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 6955.86,
+        "kind": "neural",
+        "url": "https://huggingface.co/farama-minari/Walker2d-v5-SAC-expert/tree/2b0ab400beed313a86d84bd82a6e120aa89a61e3"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-24",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-mujoco",
+    "post": "https://x.com/Trinkle23897/status/2136741783677829219",
+    "code": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+    "evidence": "code",
+    "note": "Same 256 starting states for the program and the network."
+  },
+  {
+    "id": "weng-pen-spin",
+    "task": "Unitree Dex5-S pen spinning",
+    "domain": "robotics",
+    "metric": "Success, 1,024 drops",
+    "unit": "%",
+    "direction": "higher",
+    "score": 89.2,
+    "baselines": [
+      {
+        "name": "Unitree's released network + reference selector",
+        "score": 6.9,
+        "kind": "neural",
+        "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "bytes": 365,
+    "date": "2026-12-28",
+    "source": "https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree",
+    "post": "https://x.com/Trinkle23897/status/2137789994047852852",
+    "code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
+    "evidence": "code",
+    "note": "Catch a falling pen and spin it for 60 seconds, in simulation. With a 10% thicker pen the same code passes 84.9%.",
+    "caveat": "Unitree's network was trained to follow a demonstration with the pen already in hand, so this test is outside its training task."
+  },
+  {
+    "id": "weng-lbg-atari57",
+    "task": "Atari 57, best input mode per game",
+    "domain": "games",
+    "metric": "Median human-normalized score",
+    "direction": "higher",
+    "score": 0.83,
+    "baselines": [
+      {
+        "name": "PPO, CleanRL EnvPool",
+        "score": 0.98,
+        "kind": "neural"
+      },
+      {
+        "name": "PPO2, OpenAI Baselines",
+        "score": 0.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-5.4",
+    "date": "2026-05-08",
+    "source": "https://trinkle23897.github.io/learning-beyond-gradients/#en-atari57",
+    "post": "https://x.com/Trinkle23897/status/2052596837547495549",
+    "code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari",
+    "evidence": "code",
+    "note": "342 unattended search runs: 57 games, 2 observation modes, 3 repeats."
+  },
+  {
+    "id": "weng-lbg-breakout",
+    "task": "Atari: Breakout, single search",
+    "domain": "games",
+    "metric": "Game score",
+    "direction": "higher",
+    "score": 864,
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-5.4",
+    "date": "2026-05-08",
+    "source": "https://trinkle23897.github.io/learning-beyond-gradients/#en-breakout",
+    "post": "https://x.com/Trinkle23897/status/2052596837547495549",
+    "code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout",
+    "evidence": "code",
+    "note": "864 is the maximum score. The first post tracks the path 387, 507, 839, 864."
+  },
+  {
+    "id": "weng-lbg-vizdoom",
+    "task": "VizDoom D3 Battle",
+    "domain": "games",
+    "metric": "Mean score, 10 seeds",
+    "direction": "higher",
+    "score": 557.0,
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-5.4",
+    "date": "2026-05-10",
+    "source": "https://trinkle23897.github.io/learning-beyond-gradients/#en-vizdoom",
+    "post": "https://x.com/Trinkle23897/status/2053284496116703620",
+    "code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
+    "evidence": "code",
+    "note": "Screen pixels and public game variables only, with cv2 and NumPy. The minimum over the seeds was 440."
+  },
+  {
+    "id": "weng-chatbot",
+    "task": "Rule-based chatbot",
+    "domain": "nlp",
+    "metric": "Judge score",
+    "direction": "higher",
+    "score": 60.85,
+    "baselines": [
+      {
+        "name": "PyBot (640k lines of rules)",
+        "score": 15.25,
+        "kind": "program",
+        "url": "https://github.com/huggingface/pybot"
+      }
+    ],
+    "by": "Jiayi Weng",
+    "origin": "official",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-26",
+    "source": "https://x.com/Trinkle23897/status/2136948086408921100",
+    "evidence": "post",
+    "note": "Written within 8 hours. GPT-6.3 Astra max was the judge.",
+    "caveat": "Reported in a reply on X. No code or protocol yet."
+  },
+  {
+    "id": "yan-imagenet-fusion",
+    "task": "ImageNet-1K, extended",
+    "domain": "vision",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 68.246,
+    "baselines": [
+      {
+        "name": "ResNet-18 (TorchVision)",
+        "score": 69.76,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1512.03385"
+      },
+      {
+        "name": "Weng's 6.3 program, replicated",
+        "score": 65.984,
+        "kind": "program"
+      }
+    ],
+    "by": "Shenton Yan",
+    "origin": "third-party",
+    "date": "2026-12-30",
+    "source": "https://github.com/shentonyan/heuristic-learning-imagenet",
+    "code": "https://github.com/shentonyan/heuristic-learning-imagenet",
+    "evidence": "code",
+    "note": "Continuous fusion on top of Weng's program. Top-5 is 86.21%.",
+    "caveat": "Relaxes the original limits on model size, ensembling and caching. The authors call this variant exploratory."
+  },
+  {
+    "id": "dang-fewshot-5",
+    "task": "ImageNet with 5 images per class",
+    "domain": "vision",
+    "suite": "fewshot-imagenet",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 22.8,
+    "baselines": [
+      {
+        "name": "ResNet-34 features + ridge",
+        "score": 17.1,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-34",
+        "score": 15.1,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-18",
+        "score": 14.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xingyu Dang",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "lines": 742,
+    "date": "2026-12-26",
+    "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
+    "code": "https://github.com/dangxingyu/few-shot-imagenet",
+    "evidence": "code",
+    "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
+  },
+  {
+    "id": "dang-fewshot-10",
+    "task": "ImageNet with 10 images per class",
+    "domain": "vision",
+    "suite": "fewshot-imagenet",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 31.7,
+    "baselines": [
+      {
+        "name": "ResNet-34 features + ridge",
+        "score": 27.0,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-34",
+        "score": 24.8,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-18",
+        "score": 23.6,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xingyu Dang",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "lines": 742,
+    "date": "2026-12-26",
+    "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
+    "code": "https://github.com/dangxingyu/few-shot-imagenet",
+    "evidence": "code",
+    "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
+  },
+  {
+    "id": "dang-fewshot-20",
+    "task": "ImageNet with 20 images per class",
+    "domain": "vision",
+    "suite": "fewshot-imagenet",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 40.7,
+    "baselines": [
+      {
+        "name": "ResNet-34 features + ridge",
+        "score": 38.8,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-34",
+        "score": 35.8,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-18",
+        "score": 34.4,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xingyu Dang",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "lines": 742,
+    "date": "2026-12-26",
+    "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
+    "code": "https://github.com/dangxingyu/few-shot-imagenet",
+    "evidence": "code",
+    "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
+  },
+  {
+    "id": "dang-fewshot-50",
+    "task": "ImageNet with 50 images per class",
+    "domain": "vision",
+    "suite": "fewshot-imagenet",
+    "metric": "Top-1 accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 50.6,
+    "baselines": [
+      {
+        "name": "ResNet-34 features + ridge",
+        "score": 54.2,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-34",
+        "score": 51.3,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet-18",
+        "score": 48.5,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xingyu Dang",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "lines": 742,
+    "date": "2026-12-26",
+    "source": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
+    "code": "https://github.com/dangxingyu/few-shot-imagenet",
+    "evidence": "code",
+    "note": "Mean of two held-out splits. No pretrained weights and no extra images on either side."
+  },
+  {
+    "id": "wu-cifar10-gen",
+    "task": "CIFAR-10 image generation",
+    "domain": "generation",
+    "metric": "FID-5K",
+    "direction": "lower",
+    "score": 17.23,
+    "baselines": [
+      {
+        "name": "EDM",
+        "score": 10.83,
+        "kind": "neural"
+      },
+      {
+        "name": "ADM",
+        "score": 12.29,
+        "kind": "neural"
+      },
+      {
+        "name": "DDPM, 100 DDIM steps",
+        "score": 14.47,
+        "kind": "neural"
+      },
+      {
+        "name": "DDPM, 100 steps",
+        "score": 19.11,
+        "kind": "neural"
+      },
+      {
+        "name": "NCSN",
+        "score": 34.54,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xiaoyu Wu, Yifei Wang et al.",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "size": "15 MB, of which 90 kB is code",
+    "date": "2026-12-29",
+    "source": "https://nicholas0228.github.io/blog/coding-agents/",
+    "post": "https://x.com/XiaoyuW9401147/status/2137818236578406508",
+    "code": "https://github.com/a-little-hoof/beating-neural-nets-in-generation",
+    "evidence": "code",
+    "note": "One pass on one CPU core, about 0.03 s per image. Real images score 10.25.",
+    "caveat": "FID on 5,000 images. Do not compare with published FID-50K."
+  },
+  {
+    "id": "lonietzzz-carracing",
+    "task": "CarRacing-v3 from pixels",
+    "domain": "control",
+    "suite": "driving",
+    "metric": "Mean return, 100 tracks",
+    "direction": "higher",
+    "score": 895.78,
+    "baselines": [
+      {
+        "name": "CNN-PPO, 25 MB",
+        "score": 834.49,
+        "kind": "neural",
+        "url": "https://huggingface.co/igpaub/ppo-CarRacing-v2"
+      }
+    ],
+    "by": "lonietzzz",
+    "origin": "third-party",
+    "bytes": 996,
+    "date": "2026-12-29",
+    "source": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "post": "https://x.com/lonietzzz/status/2137778291356602464",
+    "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "evidence": "code",
+    "note": "The dashboard is blacked out for the program and visible to the network."
+  },
+  {
+    "id": "lonietzzz-highway",
+    "task": "highway-fast-v0",
+    "domain": "control",
+    "suite": "driving",
+    "metric": "Mean return, 256 episodes",
+    "direction": "higher",
+    "score": 26.672,
+    "baselines": [
+      {
+        "name": "DQN",
+        "score": 25.845,
+        "kind": "neural",
+        "url": "https://huggingface.co/manuelFabiano/highway-fast-v0"
+      }
+    ],
+    "by": "lonietzzz",
+    "origin": "third-party",
+    "bytes": 998,
+    "date": "2026-12-29",
+    "source": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "post": "https://x.com/lonietzzz/status/2137778291356602464",
+    "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "evidence": "code",
+    "note": "Crash rate is 8.2%, against 15.6% for the DQN."
+  },
+  {
+    "id": "lonietzzz-roundabout",
+    "task": "roundabout-v0",
+    "domain": "control",
+    "suite": "driving",
+    "metric": "Mean return, 256 episodes",
+    "direction": "higher",
+    "score": 10.061,
+    "baselines": [
+      {
+        "name": "DQN",
+        "score": 9.346,
+        "kind": "neural",
+        "url": "https://huggingface.co/manuelFabiano/roundabout-v0"
+      }
+    ],
+    "by": "lonietzzz",
+    "origin": "third-party",
+    "bytes": 998,
+    "date": "2026-12-29",
+    "source": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "post": "https://x.com/lonietzzz/status/2137778291356602464",
+    "code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+    "evidence": "code",
+    "note": "Crash rate is 2.3%, against 7.8% for the DQN."
+  },
+  {
+    "id": "gong-qm9",
+    "task": "QM9 U0 molecular energy",
+    "domain": "science",
+    "metric": "Test MAE",
+    "unit": "meV",
+    "direction": "lower",
+    "score": 10.074,
+    "baselines": [
+      {
+        "name": "SchNet, public checkpoint",
+        "score": 11.54,
+        "kind": "neural"
+      }
+    ],
+    "by": "Junyi Gong",
+    "origin": "third-party",
+    "model": "k3.2-flash",
+    "size": "543 MB",
+    "date": "2026-12-30",
+    "source": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets",
+    "code": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets",
+    "evidence": "code",
+    "note": "Pre-specified model, scored once on a locked test set of 23,380 molecules. A linear model with 170,000 weights gets 10.443 meV.",
+    "caveat": "SchNet is a 2017 architecture. Newer networks reach about 3.4 meV on their own splits."
+  },
+  {
+    "id": "han-deepstarr",
+    "task": "DeepSTARR enhancer activity",
+    "domain": "science",
+    "metric": "Mean Pearson r, held-out test",
+    "direction": "higher",
+    "score": 0.71789,
+    "baselines": [
+      {
+        "name": "DeepSTARR CNN",
+        "score": 0.71082,
+        "kind": "neural"
+      }
+    ],
+    "by": "Wenkai Han",
+    "origin": "third-party",
+    "model": "Gemini 4 Carbon",
+    "date": "2026-12-30",
+    "source": "https://wenkaihann.github.io/blog/2026/12/30/beating-genomic-neural-nets-with-code/",
+    "code": "https://github.com/wenkaihan-n/beating-genomic-nns",
+    "evidence": "code",
+    "note": "Behind the CNN on developmental activity (0.674 against 0.677) and ahead on housekeeping activity (0.762 against 0.745)."
+  },
+  {
+    "id": "njuagent-tabular",
+    "task": "Tabular fraud detection (Kaggle S6E11)",
+    "domain": "tabular",
+    "metric": "ROC AUC, holdout fold",
+    "direction": "higher",
+    "score": 0.943881,
+    "baselines": [
+      {
+        "name": "TabPFN-4",
+        "score": 0.944559,
+        "kind": "neural"
+      },
+      {
+        "name": "LightGBM, 31 leaves",
+        "score": 0.940868,
+        "kind": "classical"
+      }
+    ],
+    "by": "NJUAgent",
+    "origin": "third-party",
+    "date": "2026-12-28",
+    "source": "https://github.com/NJUAgent/Heuristic-Learning-Tabular",
+    "post": "https://x.com/LanZheGuo/status/2137553437005168817",
+    "code": "https://github.com/NJUAgent/Heuristic-Learning-Tabular",
+    "evidence": "code",
+    "note": "Without distillation the same program gets 0.9396.",
+    "caveat": "Distilled from TabPFN-4 outputs, so a neural teacher was used in training."
+  },
+  {
+    "id": "zhang-ecg",
+    "task": "PTB-XL 12-lead ECG, 71 statements",
+    "domain": "science",
+    "metric": "Macro AUROC",
+    "direction": "higher",
+    "score": 0.925,
+    "baselines": [
+      {
+        "name": "Inception1D",
+        "score": 0.9276,
+        "kind": "neural"
+      },
+      {
+        "name": "SE-xResNet1D",
+        "score": 0.925,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet1D-76",
+        "score": 0.9135,
+        "kind": "neural"
+      },
+      {
+        "name": "ECGFounder",
+        "score": 0.8907,
+        "kind": "neural"
+      }
+    ],
+    "by": "Weihao Zhang",
+    "origin": "third-party",
+    "size": "509 KiB",
+    "date": "2026-12-29",
+    "source": "https://github.com/ZeroDevi1/HL-ECG",
+    "code": "https://github.com/ZeroDevi1/HL-ECG",
+    "evidence": "code",
+    "note": "PTB-XL fold 10, 2,198 recordings. The gap to Inception1D is inside the 95% interval."
+  },
+  {
+    "id": "wen-med-ecg",
+    "task": "7 ECG datasets, 30 splits each",
+    "domain": "science",
+    "suite": "medical-ts",
+    "metric": "Mean accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.475,
+    "baselines": [
+      {
+        "name": "InceptionTime",
+        "score": 94.027,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet",
+        "score": 91.905,
+        "kind": "neural"
+      },
+      {
+        "name": "HIVE-COTE 2.0",
+        "score": 96.375,
+        "kind": "classical"
+      }
+    ],
+    "by": "Zimo Wen, Yifei Shen",
+    "origin": "third-party",
+    "date": "2026-12-31",
+    "source": "https://github.com/nssmd/medical-hl",
+    "code": "https://github.com/nssmd/medical-hl",
+    "evidence": "code",
+    "note": "The strongest baseline here, HIVE-COTE 2.0, is not a neural network."
+  },
+  {
+    "id": "wen-med-single",
+    "task": "10 single-channel medical datasets",
+    "domain": "science",
+    "suite": "medical-ts",
+    "metric": "Mean accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.96,
+    "baselines": [
+      {
+        "name": "InceptionTime",
+        "score": 95.26,
+        "kind": "neural"
+      },
+      {
+        "name": "ResNet",
+        "score": 85.98,
+        "kind": "neural"
+      },
+      {
+        "name": "HIVE-COTE 2.0",
+        "score": 96.36,
+        "kind": "classical"
+      }
+    ],
+    "by": "Zimo Wen, Yifei Shen",
+    "origin": "third-party",
+    "date": "2026-12-31",
+    "source": "https://github.com/nssmd/medical-hl",
+    "code": "https://github.com/nssmd/medical-hl",
+    "evidence": "code"
+  },
+  {
+    "id": "wong-exoplanet-f1",
+    "task": "Exoplanet vetting, F1",
+    "domain": "science",
+    "suite": "exoplanet",
+    "metric": "F1",
+    "direction": "higher",
+    "score": 0.8577,
+    "baselines": [
+      {
+        "name": "CNN, 350 KB",
+        "score": 0.859,
+        "kind": "neural"
+      }
+    ],
+    "by": "Joshwong1908",
+    "origin": "third-party",
+    "bytes": 896,
+    "date": "2026-12-31",
+    "source": "https://github.com/Joshwong1908/exoplanet-150b",
+    "code": "https://github.com/Joshwong1908/exoplanet-150b",
+    "evidence": "code",
+    "note": "1,534 Kepler, K2 and TESS transit candidates. The CNN is the author’s own 350 KB baseline."
+  },
+  {
+    "id": "wong-exoplanet-auc",
+    "task": "Exoplanet vetting, AUC",
+    "domain": "science",
+    "suite": "exoplanet",
+    "metric": "ROC AUC",
+    "direction": "higher",
+    "score": 0.8806,
+    "baselines": [
+      {
+        "name": "CNN, 350 KB",
+        "score": 0.8894,
+        "kind": "neural"
+      }
+    ],
+    "by": "Joshwong1908",
+    "origin": "third-party",
+    "bytes": 996,
+    "date": "2026-12-31",
+    "source": "https://github.com/Joshwong1908/exoplanet-150b",
+    "code": "https://github.com/Joshwong1908/exoplanet-150b",
+    "evidence": "code",
+    "note": "1,534 Kepler, K2 and TESS transit candidates. The CNN is the author’s own 350 KB baseline."
+  },
+  {
+    "id": "swagshaw-kws",
+    "task": "Speech Commands v2, 12 classes",
+    "domain": "audio",
+    "metric": "Balanced accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.96,
+    "baselines": [
+      {
+        "name": "BC-ResNet-8 (published)",
+        "score": 98.7,
+        "kind": "neural"
+      },
+      {
+        "name": "Small CNN, 187k parameters",
+        "score": 96.45,
+        "kind": "neural"
+      }
+    ],
+    "by": "Austin Xiao",
+    "origin": "third-party",
+    "lines": 427,
+    "size": "6.4 MB",
+    "date": "2026-12-30",
+    "source": "https://github.com/swagshaw/kws-without-neural-nets",
+    "code": "https://github.com/swagshaw/kws-without-neural-nets",
+    "evidence": "code"
+  },
+  {
+    "id": "heurts-standard7",
+    "task": "Time-series forecasting, 7 standard datasets",
+    "domain": "forecasting",
+    "suite": "heurts",
+    "metric": "Mean squared error",
+    "direction": "lower",
+    "score": 0.263,
+    "baselines": [
+      {
+        "name": "AsyTO",
+        "score": 0.289,
+        "kind": "neural"
+      },
+      {
+        "name": "PatchTST",
+        "score": 0.294,
+        "kind": "neural"
+      },
+      {
+        "name": "Chronos-2",
+        "score": 0.305,
+        "kind": "neural"
+      },
+      {
+        "name": "iTransformer",
+        "score": 0.317,
+        "kind": "neural"
+      },
+      {
+        "name": "DLinear",
+        "score": 0.33,
+        "kind": "neural"
+      }
+    ],
+    "by": "Du Yin et al.",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra + Claude Opus 5.6",
+    "date": "2026-12-31",
+    "source": "https://lixus7.github.io/HeurTS/",
+    "code": "https://github.com/lixus7/HeurTS",
+    "evidence": "code",
+    "note": "Average over horizons of 96, 192, 336 and 720 steps. Trained-network errors are the published ones.",
+    "caveat": "The datasets are public, and the authors note that the language models may have read about them."
+  },
+  {
+    "id": "heurts-gift",
+    "task": "GIFT-Eval",
+    "domain": "forecasting",
+    "suite": "heurts",
+    "metric": "CRPS",
+    "direction": "lower",
+    "score": 0.449,
+    "baselines": [
+      {
+        "name": "Chronos-3 Tiny",
+        "score": 0.461,
+        "kind": "neural"
+      },
+      {
+        "name": "TimeH2O Tiny",
+        "score": 0.468,
+        "kind": "neural"
+      },
+      {
+        "name": "Chronos-2",
+        "score": 0.485,
+        "kind": "neural"
+      },
+      {
+        "name": "Chronos-Bolt Base",
+        "score": 0.574,
+        "kind": "neural"
+      }
+    ],
+    "by": "Du Yin et al.",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra + Claude Opus 5.6",
+    "date": "2026-12-31",
+    "source": "https://lixus7.github.io/HeurTS/",
+    "code": "https://github.com/lixus7/HeurTS",
+    "evidence": "code",
+    "caveat": "The authors state that some larger pretrained models, such as PDM-Pico and Chronos-3 Large, have lower errors. They give no number, so they are missing here."
+  },
+  {
+    "id": "biohl-arraymelt",
+    "task": "Array Melt, DNA hairpin ΔG₃₇",
+    "domain": "science",
+    "suite": "biohl",
+    "metric": "MAE",
+    "unit": "kcal/mol",
+    "direction": "lower",
+    "score": 0.1691,
+    "baselines": [
+      {
+        "name": "GNN (archived)",
+        "score": 0.1831,
+        "kind": "neural"
+      }
+    ],
+    "by": "BioHL",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-30",
+    "source": "https://github.com/linnnnCTCT/BioHL",
+    "code": "https://github.com/linnnnCTCT/BioHL",
+    "evidence": "code"
+  },
+  {
+    "id": "biohl-mfass",
+    "task": "MFASS splice disruption",
+    "domain": "science",
+    "suite": "biohl",
+    "metric": "Average precision",
+    "direction": "higher",
+    "score": 0.3741,
+    "baselines": [
+      {
+        "name": "AlphaGenome 1",
+        "score": 0.4717,
+        "kind": "neural"
+      }
+    ],
+    "by": "BioHL",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-30",
+    "source": "https://github.com/linnnnCTCT/BioHL",
+    "code": "https://github.com/linnnnCTCT/BioHL",
+    "evidence": "code"
+  },
+  {
+    "id": "biohl-ss3",
+    "task": "Plant protein secondary structure",
+    "domain": "science",
+    "suite": "biohl",
+    "metric": "Mean chain Q3",
+    "unit": "%",
+    "direction": "higher",
+    "score": 62.0,
+    "baselines": [
+      {
+        "name": "CNN",
+        "score": 64.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "BioHL",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-30",
+    "source": "https://github.com/linnnnCTCT/BioHL",
+    "code": "https://github.com/linnnnCTCT/BioHL",
+    "evidence": "code",
+    "note": "The program’s first version scored 62.76%."
+  },
+  {
+    "id": "lifezip-dna",
+    "task": "DNA replication origin",
+    "domain": "science",
+    "suite": "life-zip",
+    "metric": "Circular error",
+    "direction": "lower",
+    "score": 0.00248,
+    "baselines": [
+      {
+        "name": "Nucleotide Transformer v2 + head",
+        "score": 0.01788,
+        "kind": "neural"
+      }
+    ],
+    "by": "Yibo Wen, Weimin Wu et al.",
+    "origin": "third-party",
+    "bytes": 154,
+    "date": "2026-12-28",
+    "source": "https://github.com/Open-SSI/life.zip",
+    "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
+    "code": "https://github.com/Open-SSI/life.zip",
+    "evidence": "code",
+    "note": "Two test genomes.",
+    "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
+  },
+  {
+    "id": "lifezip-rna",
+    "task": "Pre-miRNA against matched hairpins",
+    "domain": "science",
+    "suite": "life-zip",
+    "metric": "AUROC",
+    "direction": "higher",
+    "score": 0.97805,
+    "baselines": [
+      {
+        "name": "RNA-FM + head",
+        "score": 0.96484,
+        "kind": "neural"
+      }
+    ],
+    "by": "Yibo Wen, Weimin Wu et al.",
+    "origin": "third-party",
+    "bytes": 1236,
+    "date": "2026-12-28",
+    "source": "https://github.com/Open-SSI/life.zip",
+    "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
+    "code": "https://github.com/Open-SSI/life.zip",
+    "evidence": "code",
+    "note": "The 95% interval of the difference includes zero.",
+    "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
+  },
+  {
+    "id": "lifezip-cell",
+    "task": "Cell division in the next frame",
+    "domain": "science",
+    "suite": "life-zip",
+    "metric": "AUROC",
+    "direction": "higher",
+    "score": 0.98111,
+    "baselines": [
+      {
+        "name": "DINOv2 + head",
+        "score": 0.9608,
+        "kind": "neural"
+      }
+    ],
+    "by": "Yibo Wen, Weimin Wu et al.",
+    "origin": "third-party",
+    "bytes": 7815,
+    "date": "2026-12-28",
+    "source": "https://github.com/Open-SSI/life.zip",
+    "post": "https://x.com/WeiminWu1199089/status/2137398308528070964",
+    "code": "https://github.com/Open-SSI/life.zip",
+    "evidence": "code",
+    "caveat": "The network is a frozen backbone with a new prediction head. Evaluation sets were reused across revisions."
+  },
+  {
+    "id": "liu-maskless",
+    "task": "DAVIS 2017 video segmentation",
+    "domain": "vision",
+    "metric": "J&F mean",
+    "direction": "higher",
+    "score": 57.54,
+    "baselines": [
+      {
+        "name": "FAVOS",
+        "score": 58.2,
+        "kind": "neural"
+      },
+      {
+        "name": "MuG-W",
+        "score": 56.02,
+        "kind": "neural"
+      },
+      {
+        "name": "OSMN (2018)",
+        "score": 54.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "Zeming Liu",
+    "origin": "third-party",
+    "bytes": 1829,
+    "date": "2026-12-29",
+    "source": "https://github.com/ZemingL/Maskless",
+    "post": "https://x.com/Organic_Figs/status/2137790680437317960",
+    "code": "https://github.com/ZemingL/Maskless",
+    "evidence": "code",
+    "note": "The first 1,492-byte version fits in one QR code and scores 56.39.",
+    "caveat": "Older networks (OSMN is from CVPR 2018). Their scores are the published ones."
+  },
+  {
+    "id": "li-nerf",
+    "task": "Novel view synthesis",
+    "domain": "vision",
+    "metric": "PSNR",
+    "unit": "dB",
+    "direction": "higher",
+    "score": 32.06,
+    "baselines": [
+      {
+        "name": "NeRF (2020)",
+        "score": 31.68,
+        "kind": "neural"
+      }
+    ],
+    "by": "Leo Chenghui Li",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "bytes": 59083,
+    "date": "2026-12-29",
+    "source": "https://x.com/leo_chenghui/status/2138029247583473830",
+    "evidence": "post",
+    "caveat": "Reported in a post on X. No code yet."
+  },
+  {
+    "id": "li-pointnet",
+    "task": "3D point cloud classification",
+    "domain": "vision",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 91.0,
+    "baselines": [
+      {
+        "name": "PointNet (2017)",
+        "score": 88.3,
+        "kind": "neural"
+      }
+    ],
+    "by": "Leo Chenghui Li",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "bytes": 250,
+    "date": "2026-12-29",
+    "source": "https://x.com/leo_chenghui/status/2138029247583473830",
+    "evidence": "post",
+    "caveat": "Reported in a post on X. No code yet."
+  },
+  {
+    "id": "zeng-camera",
+    "task": "Camera motion, 17 indoor videos",
+    "domain": "vision",
+    "metric": "Mean trajectory error",
+    "unit": "mm",
+    "direction": "lower",
+    "score": 6.95,
+    "baselines": [
+      {
+        "name": "WildPose, 1.045B parameters",
+        "score": 10.56,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiachen Zeng, Xiaoxiao Long",
+    "origin": "third-party",
+    "lines": 758,
+    "date": "2026-12-30",
+    "source": "https://github.com/giogio444/heuristic-learning",
+    "code": "https://github.com/giogio444/heuristic-learning",
+    "evidence": "code",
+    "note": "Two CPU cores, 6.4 times faster than the baseline on a GPU.",
+    "caveat": "One of the 17 videos was used for diagnosis."
+  },
+  {
+    "id": "zeng-tracking",
+    "task": "SportsMOT multi-object tracking",
+    "domain": "vision",
+    "metric": "HOTA",
+    "direction": "higher",
+    "score": 77.992,
+    "baselines": [
+      {
+        "name": "TDLP-bbox, 20.8M parameters",
+        "score": 77.859,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiachen Zeng, Xiaoxiao Long",
+    "origin": "third-party",
+    "lines": 119,
+    "date": "2026-12-30",
+    "source": "https://github.com/giogio444/heuristic-learning",
+    "code": "https://github.com/giogio444/heuristic-learning",
+    "evidence": "code",
+    "note": "The detector is the same on both sides. IDF1 is 3.2 points lower than the baseline."
+  },
+  {
+    "id": "ma-sleep-522b",
+    "task": "Sleep staging, 31-subject PSG",
+    "domain": "science",
+    "metric": "Cohen's κ",
+    "direction": "higher",
+    "score": 0.492,
+    "baselines": [
+      {
+        "name": "TCN, 19.3 KB",
+        "score": 0.549,
+        "kind": "neural"
+      },
+      {
+        "name": "SleepTCN, 68.6 KB",
+        "score": 0.486,
+        "kind": "neural"
+      }
+    ],
+    "by": "Billy Ma",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "bytes": 522,
+    "date": "2026-12-29",
+    "source": "https://x.com/billyma128/status/2137993077625389355",
+    "evidence": "post",
+    "caveat": "Reported in a post on X. No code yet."
+  },
+  {
+    "id": "dhandha-pedestrian",
+    "task": "Pedestrian detection, 74 Penn-Fudan photos",
+    "domain": "vision",
+    "metric": "AP50",
+    "direction": "higher",
+    "score": 74.4,
+    "baselines": [
+      {
+        "name": "YOLO26n (its teacher)",
+        "score": 94.58,
+        "kind": "neural"
+      },
+      {
+        "name": "OpenCV HOG",
+        "score": 51.69,
+        "kind": "classical"
+      }
+    ],
+    "by": "Jeet Dhandha",
+    "origin": "third-party",
+    "bytes": 996,
+    "date": "2026-12-30",
+    "source": "https://x.com/jeet_dhandha/status/2138087392896749928",
+    "evidence": "post",
+    "caveat": "The full code is in the post image. YOLO26n was the teacher."
+  },
+  {
+    "id": "doudizhu-adp",
+    "task": "DouDizhu vs DouZero-ADP",
+    "domain": "games",
+    "suite": "doudizhu",
+    "metric": "Win rate",
+    "unit": "%",
+    "direction": "higher",
+    "score": 55.7,
+    "baselines": [
+      {
+        "name": "DouZero-ADP (even match)",
+        "score": 50,
+        "kind": "neural",
+        "url": "https://github.com/kwai/DouZero"
+      }
+    ],
+    "by": "William Jin",
+    "origin": "third-party",
+    "date": "2026-12-31",
+    "source": "https://github.com/williamjinq/doudizhu-without-nets",
+    "code": "https://github.com/williamjinq/doudizhu-without-nets",
+    "evidence": "code",
+    "note": "10,000 games, sides swapped. This opponent was also used in development.",
+    "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
+  },
+  {
+    "id": "doudizhu-wp",
+    "task": "DouDizhu vs DouZero-WP",
+    "domain": "games",
+    "suite": "doudizhu",
+    "metric": "Win rate",
+    "unit": "%",
+    "direction": "higher",
+    "score": 51.4,
+    "baselines": [
+      {
+        "name": "DouZero-WP (even match)",
+        "score": 50,
+        "kind": "neural",
+        "url": "https://github.com/kwai/DouZero"
+      }
+    ],
+    "by": "William Jin",
+    "origin": "third-party",
+    "date": "2026-12-31",
+    "source": "https://github.com/williamjinq/doudizhu-without-nets",
+    "code": "https://github.com/williamjinq/doudizhu-without-nets",
+    "evidence": "code",
+    "note": "2,000 games. The interval of ±1.4 points makes the win rate a near tie.",
+    "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
+  },
+  {
+    "id": "doudizhu-hyperdou",
+    "task": "DouDizhu vs HyperDou-Net",
+    "domain": "games",
+    "suite": "doudizhu",
+    "metric": "Win rate",
+    "unit": "%",
+    "direction": "higher",
+    "score": 47.7,
+    "baselines": [
+      {
+        "name": "HyperDou-Net (even match)",
+        "score": 50,
+        "kind": "neural",
+        "url": "https://github.com/ysyms/HyperDou"
+      }
+    ],
+    "by": "William Jin",
+    "origin": "third-party",
+    "date": "2026-12-31",
+    "source": "https://github.com/williamjinq/doudizhu-without-nets",
+    "code": "https://github.com/williamjinq/doudizhu-without-nets",
+    "evidence": "code",
+    "note": "1,000 games.",
+    "caveat": "The program searches for about 0.32 s per move. DouZero does not search and takes 0.001 s."
+  },
+  {
+    "id": "lambda-star",
+    "task": "StarCraft II vs level-10 built-in AI",
+    "domain": "games",
+    "metric": "Win rate",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.3,
+    "baselines": [
+      {
+        "name": "RL agent (best published)",
+        "score": 86,
+        "kind": "neural"
+      }
+    ],
+    "by": "Weiyu Ma et al.",
+    "origin": "third-party",
+    "model": "GPT-6 Astra",
+    "lines": 4240,
+    "cost": "About $120 of model usage, 256 games",
+    "date": "2026-12-26",
+    "source": "https://github.com/sc2musa/lambda-star",
+    "post": "https://x.com/meisah111/status/2136835906573357517",
+    "code": "https://github.com/sc2musa/lambda-star",
+    "evidence": "code",
+    "note": "59 of 60 held-out games, Zerg against Zerg.",
+    "caveat": "The RL agents played other maps and game versions, with 250 to 27,000 times as many training games."
+  },
+  {
+    "id": "latentbench-t1",
+    "task": "LatentBench-Robo Track 1, 3D control",
+    "domain": "robotics",
+    "metric": "Success rate",
+    "unit": "%",
+    "direction": "higher",
+    "score": 79.0,
+    "baselines": [
+      {
+        "name": "WAE (Flow-Steer)",
+        "score": 79.5,
+        "kind": "neural"
+      }
+    ],
+    "by": "Weiyang Jin",
+    "origin": "third-party",
+    "date": "2026-12-29",
+    "source": "https://x.com/JinWeiyang18434/status/2137946839488016513",
+    "code": "https://github.com/WayneJin0918/LatentLab",
+    "evidence": "code",
+    "note": "Ahead on the hard split (72.8%) and out of distribution (77.9% against 67.1%).",
+    "caveat": "The authors say it cannot explore a world or learn its dynamics, which other tracks test."
+  },
+  {
+    "id": "rps-19b",
+    "task": "Rock-paper-scissors prediction",
+    "domain": "games",
+    "metric": "Next-throw accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 47.85,
+    "baselines": [
+      {
+        "name": "Neural net + online memory, 9.7 KB",
+        "score": 57.6,
+        "kind": "neural"
+      }
+    ],
+    "by": "muto404",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "bytes": 19,
+    "date": "2026-12-29",
+    "source": "https://github.com/muto404/1-byte-rock-paper-scissors",
+    "post": "https://x.com/muto404/status/2137857333221003636",
+    "code": "https://github.com/muto404/1-byte-rock-paper-scissors",
+    "evidence": "code",
+    "note": "Five held-out sets of human play. Chance is 33.3%."
+  },
+  {
+    "id": "zhu-acrobot",
+    "task": "Acrobot against a DQN",
+    "domain": "control",
+    "metric": "Mean steps",
+    "direction": "lower",
+    "score": 77.16,
+    "baselines": [
+      {
+        "name": "DQN",
+        "score": 79.58,
+        "kind": "neural"
+      }
+    ],
+    "by": "treeyeert",
+    "origin": "third-party",
+    "model": "Codex",
+    "bytes": 2007,
+    "date": "2026-12-30",
+    "source": "https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html",
+    "post": "https://x.com/treeyeert123/status/2138120626321949034",
+    "evidence": "post",
+    "note": "Eight fixed combinations of motor strength and command loss.",
+    "caveat": "With random settings the two tie (77.34 against 77.39). With a 20% lighter link the DQN wins (65.74 against 75.92)."
+  },
+  {
+    "id": "ocr-openocr",
+    "task": "OpenOCRv2-Eval, 35 OCR tasks",
+    "domain": "vision",
+    "metric": "Overall score",
+    "direction": "higher",
+    "score": 20.63,
+    "baselines": [
+      {
+        "name": "Tesseract",
+        "score": 23.5,
+        "kind": "program"
+      }
+    ],
+    "by": "YesianRohn et al.",
+    "origin": "third-party",
+    "lines": 797,
+    "date": "2026-12-30",
+    "source": "https://arxiv.org/abs/2612.47867",
+    "code": "https://github.com/YesianRohn/ocr-without-neural-nets",
+    "evidence": "code",
+    "note": "Ahead of Tesseract on 16 of 35 tasks."
+  },
+  {
+    "id": "flow-13",
+    "task": "13 active flow-control environments",
+    "domain": "control",
+    "suite": "flow-agents",
+    "metric": "Environments level with or ahead of the best deep RL policy",
+    "unit": "of 13",
+    "direction": "higher",
+    "score": 10,
+    "by": "Paul Garnier et al.",
+    "origin": "third-party",
+    "model": "GPT-5.5",
+    "cost": "$11.90 per environment",
+    "date": "2026-07-13",
+    "source": "https://arxiv.org/abs/2607.11565",
+    "post": "https://x.com/pg_dons/status/2056411691026354654",
+    "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
+    "evidence": "code",
+    "note": "Same simulation budget for the agents and for deep RL. One, two and three-dimensional flows."
+  },
+  {
+    "id": "flow-gpt-55",
+    "task": "7 BEACON flow-control environments, written by GPT-5.5",
+    "domain": "control",
+    "suite": "flow-agents",
+    "metric": "Mean normalized score",
+    "direction": "higher",
+    "score": 1.13,
+    "by": "Paul Garnier et al.",
+    "origin": "third-party",
+    "model": "GPT-5.5",
+    "cost": "$11.90 per environment",
+    "date": "2026-07-13",
+    "source": "https://arxiv.org/abs/2607.11565",
+    "post": "https://x.com/pg_dons/status/2056411691026354654",
+    "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
+    "evidence": "code",
+    "note": "Scores are normalized by how far deep RL improved each environment.",
+    "aggregate": true
+  },
+  {
+    "id": "flow-fable-5",
+    "task": "7 BEACON flow-control environments, written by Fable 5",
+    "domain": "control",
+    "suite": "flow-agents",
+    "metric": "Mean normalized score",
+    "direction": "higher",
+    "score": 0.98,
+    "by": "Paul Garnier et al.",
+    "origin": "third-party",
+    "model": "Fable 5",
+    "date": "2026-07-13",
+    "source": "https://arxiv.org/abs/2607.11565",
+    "post": "https://x.com/pg_dons/status/2056411691026354654",
+    "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
+    "evidence": "code",
+    "note": "Scores are normalized by how far deep RL improved each environment.",
+    "aggregate": true
+  },
+  {
+    "id": "flow-claude-opus-47",
+    "task": "7 BEACON flow-control environments, written by Claude Opus 4.7",
+    "domain": "control",
+    "suite": "flow-agents",
+    "metric": "Mean normalized score",
+    "direction": "higher",
+    "score": 0.88,
+    "by": "Paul Garnier et al.",
+    "origin": "third-party",
+    "model": "Claude Opus 4.7",
+    "cost": "$12.79 per environment",
+    "date": "2026-07-13",
+    "source": "https://arxiv.org/abs/2607.11565",
+    "post": "https://x.com/pg_dons/status/2056411691026354654",
+    "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
+    "evidence": "code",
+    "note": "Scores are normalized by how far deep RL improved each environment.",
+    "aggregate": true
+  },
+  {
+    "id": "flow-gemini-3-pro",
+    "task": "7 BEACON flow-control environments, written by Gemini 3 Pro",
+    "domain": "control",
+    "suite": "flow-agents",
+    "metric": "Mean normalized score",
+    "direction": "higher",
+    "score": 0.5,
+    "by": "Paul Garnier et al.",
+    "origin": "third-party",
+    "model": "Gemini 3 Pro",
+    "date": "2026-07-13",
+    "source": "https://arxiv.org/abs/2607.11565",
+    "post": "https://x.com/pg_dons/status/2056411691026354654",
+    "code": "https://github.com/DonsetPG/fluid-heuristic-learning",
+    "evidence": "code",
+    "note": "Scores are normalized by how far deep RL improved each environment.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-ag-news",
+    "task": "AG News",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 93.5,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 95.13,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-imdb",
+    "task": "IMDb",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 91.82,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 96.16,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-sst2",
+    "task": "SST-2",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 83.6,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 95.76,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-conll2003",
+    "task": "CoNLL-2003 NER",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Entity F1",
+    "direction": "higher",
+    "score": 83.69,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 92.3,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-ud-ewt-pos",
+    "task": "UD English POS",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Token accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 94.83,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 98.19,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-wnut17",
+    "task": "WNUT-17 NER",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Entity F1",
+    "direction": "higher",
+    "score": 24.5,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 56.7,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-snli",
+    "task": "SNLI",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 79.71,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 92.57,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-mrpc",
+    "task": "MRPC",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 76.81,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 88.12,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-stsb",
+    "task": "STS-B",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Mean correlation ×100",
+    "direction": "higher",
+    "score": 83.39,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 91.33,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-squad-v1",
+    "task": "SQuAD 1.1",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Token F1",
+    "direction": "higher",
+    "score": 56.16,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 93.65,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-squad-v2",
+    "task": "SQuAD 2.0",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Token F1",
+    "direction": "higher",
+    "score": 53.48,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 87.99,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-adversarial-qa",
+    "task": "AdversarialQA",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "Token F1",
+    "direction": "higher",
+    "score": 15.08,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base, fine-tuned",
+        "score": 58.6,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-multi30k-en-de",
+    "task": "Multi30k en→de",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "BLEU",
+    "direction": "higher",
+    "score": 35.8,
+    "baselines": [
+      {
+        "name": "Opus-MT, fine-tuned",
+        "score": 44.38,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-iwslt2017-en-de",
+    "task": "IWSLT 2017 en→de",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "BLEU",
+    "direction": "higher",
+    "score": 20.62,
+    "baselines": [
+      {
+        "name": "Opus-MT, fine-tuned",
+        "score": 34.09,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-opus-books-en-fr",
+    "task": "OPUS Books en→fr",
+    "domain": "nlp",
+    "suite": "heuristic-nlp",
+    "metric": "BLEU",
+    "direction": "higher",
+    "score": 23.05,
+    "baselines": [
+      {
+        "name": "Opus-MT, fine-tuned",
+        "score": 28.66,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Best of three rounds. Opus 5.6 was the best of the ten agents tested."
+  },
+  {
+    "id": "nlp-agent-claude-opus-5-6",
+    "task": "15 NLP benchmarks, written by Claude Opus 5.6",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 76.3,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 61.07. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gemini-carbon",
+    "task": "15 NLP benchmarks, written by Gemini Carbon",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 73.6,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Gemini Carbon",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 59.55. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-claude-sonnet-5-6",
+    "task": "15 NLP benchmarks, written by Claude Sonnet 5.6",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 72.7,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Sonnet 5.6",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 58.73. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gpt-6-3-astra",
+    "task": "15 NLP benchmarks, written by GPT-6.3 Astra",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 70.9,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 58.44. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gpt-6-2-astra",
+    "task": "15 NLP benchmarks, written by GPT-6.2 Astra",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 69.3,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "GPT-6.2 Astra",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 56.85. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gpt-6-1-sol",
+    "task": "15 NLP benchmarks, written by GPT-6.1 Sol",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 67.9,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "GPT-6.1 Sol",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 56.56. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gemini-hydrogen",
+    "task": "15 NLP benchmarks, written by Gemini Hydrogen",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 67.3,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Gemini Hydrogen",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 55.92. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gemini-neon",
+    "task": "15 NLP benchmarks, written by Gemini Neon",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 66.3,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Gemini Neon",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 54.91. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-gemini-helium",
+    "task": "15 NLP benchmarks, written by Gemini Helium",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 65.8,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Gemini Helium",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 54.78. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "nlp-agent-claude-haiku-5-5",
+    "task": "15 NLP benchmarks, written by Claude Haiku 5.5",
+    "domain": "nlp",
+    "suite": "heuristic-nlp-agents",
+    "metric": "Mean share of the neural baseline",
+    "unit": "%",
+    "direction": "higher",
+    "score": 59.8,
+    "baselines": [
+      {
+        "name": "DeBERTa-v3-base / Opus-MT",
+        "score": 100.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "Heuristic-NLP",
+    "origin": "third-party",
+    "model": "Claude Haiku 5.5",
+    "date": "2026-12-30",
+    "source": "https://heuristic-nlp.github.io/",
+    "post": "https://x.com/HongyangDu182/status/2138118353910980976",
+    "code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+    "evidence": "code",
+    "note": "Mean score 50.8. GPT models ran at extra-high effort, the others at medium.",
+    "aggregate": true
+  },
+  {
+    "id": "golf-metaworld-push",
+    "task": "MetaWorld push",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "SAC, single task",
+        "score": 56.7,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 62,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-metaworld-pick-place",
+    "task": "MetaWorld pick-place",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "SAC, single task",
+        "score": 75,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 68,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-fetchpickandplace",
+    "task": "FetchPickAndPlace",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "DDPG + HER",
+        "score": 92.6,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 66,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-fetchpush",
+    "task": "FetchPush",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "DDPG + HER",
+        "score": 99.7,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 101,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-fetchslide",
+    "task": "FetchSlide",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.8,
+    "baselines": [
+      {
+        "name": "DDPG + HER",
+        "score": 70.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 319,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-fetchreach",
+    "task": "FetchReach",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "DDPG + HER",
+        "score": 100,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 26,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-pusht-from-pixels",
+    "task": "PushT from pixels",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.4,
+    "baselines": [
+      {
+        "name": "Diffusion Policy (LeRobot checkpoint)",
+        "score": 65.4,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 360,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-robosuite-stack",
+    "task": "robosuite Stack",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "MAPLE",
+        "score": 98,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 128,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-robosuite-nutassemblysquare",
+    "task": "robosuite NutAssemblySquare",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.4,
+    "baselines": [
+      {
+        "name": "Diffusion Policy, state",
+        "score": 93,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 265,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-robosuite-lift",
+    "task": "robosuite Lift",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "BC-RNN, 200 demos",
+        "score": 100,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 49,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-robosuite-pickplacecan",
+    "task": "robosuite PickPlaceCan",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "baselines": [
+      {
+        "name": "BC-RNN, 200 demos",
+        "score": 100,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 118,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "golf-shadow-hand-rotation-about-z",
+    "task": "Shadow hand rotation about z",
+    "domain": "robotics",
+    "suite": "policy-golf",
+    "metric": "Success, 500 episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 89.8,
+    "baselines": [
+      {
+        "name": "DDPG + HER",
+        "score": 99.3,
+        "kind": "neural"
+      }
+    ],
+    "by": "Kaizhen Tan",
+    "origin": "third-party",
+    "model": "Claude",
+    "bytes": 340,
+    "date": "2026-12-30",
+    "source": "https://tantansir.github.io/policy-golf/",
+    "code": "https://github.com/tantansir/policy-golf",
+    "evidence": "code",
+    "caveat": "Published learning results, given by the author for orientation. Observations, training signal and some environment versions differ."
+  },
+  {
+    "id": "arise-54",
+    "task": "54 manipulation tasks from 9 benchmarks",
+    "domain": "robotics",
+    "metric": "Mean success, 500 held-out scenes per task",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.3,
+    "by": "Yolanda X. Zhu et al.",
+    "origin": "third-party",
+    "model": "Claude",
+    "date": "2026-12-30",
+    "source": "https://github.com/YolandaXZhu/ARISE-harness",
+    "post": "https://x.com/YolandaXZhu/status/2138079670637940921",
+    "code": "https://github.com/YolandaXZhu/ARISE-harness",
+    "evidence": "code",
+    "note": "RGB-D cameras and proprioception only. About 30 minutes of agent time per task."
+  },
+  {
+    "id": "so101-bar",
+    "task": "SO-101 arm, bar between tight slots (real robot)",
+    "domain": "robotics",
+    "metric": "Round trips completed, of 30",
+    "direction": "higher",
+    "score": 30,
+    "by": "sharp richard",
+    "origin": "third-party",
+    "model": "Claude",
+    "size": "644 KB",
+    "date": "2026-12-29",
+    "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html",
+    "post": "https://x.com/sharpricha65871/status/2137955092813005272",
+    "evidence": "post",
+    "note": "1 mm clearance per side, no force sensors. Tested in MuJoCo, then fixed on the real arm."
+  },
+  {
+    "id": "pcp-drone",
+    "task": "Drone racing from one RGB camera",
+    "domain": "robotics",
+    "metric": "Laps finished, 100 unseen layouts",
+    "direction": "higher",
+    "score": 94,
+    "by": "Hanxiao Jiang et al.",
+    "origin": "third-party",
+    "lines": 1361,
+    "date": "2026-12-26",
+    "source": "https://jianghanxiao.github.io/pixel-code-policy/",
+    "post": "https://x.com/jiang_hanxiao/status/2136867099578687493",
+    "code": "https://github.com/Jianghanxiao/PixelCodePolicy",
+    "evidence": "code",
+    "note": "Written from 50 demonstrations of an RL racing policy. In simulation, mean lap 5.88 s."
+  },
+  {
+    "id": "g1-walk-996",
+    "task": "Unitree G1 walking",
+    "domain": "robotics",
+    "metric": "Speed-tracking trials passed, of 96",
+    "direction": "higher",
+    "score": 96,
+    "by": "Jingze Zhang",
+    "origin": "third-party",
+    "bytes": 996,
+    "date": "2026-12-29",
+    "source": "https://x.com/jingze4042/status/2137995146826588307",
+    "evidence": "post",
+    "note": "In MuJoCo. Recovers from every 40 N push and from 61 of 96 pushes at 60 N."
+  },
+  {
+    "id": "airpods-499",
+    "task": "Both earbuds into the case",
+    "domain": "robotics",
+    "metric": "Success, 512 trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 97.46,
+    "by": "yuefengw",
+    "origin": "third-party",
+    "bytes": 499,
+    "date": "2026-12-30",
+    "source": "https://github.com/yuefengw/airpods-499b",
+    "post": "https://x.com/yuefengw12/status/2138125632211148886",
+    "code": "https://github.com/yuefengw/airpods-499b",
+    "evidence": "code"
+  },
+  {
+    "id": "billiards",
+    "task": "One-shot robot billiards from RGB",
+    "domain": "robotics",
+    "metric": "Success, 600 layouts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.83,
+    "by": "CharlieDreemur",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "bytes": 4494,
+    "date": "2026-12-30",
+    "source": "https://github.com/CharlieDreemur/robot-billiards",
+    "post": "https://x.com/CharlieDreemur/status/2138344949666173245",
+    "code": "https://github.com/CharlieDreemur/robot-billiards",
+    "evidence": "code"
+  },
+  {
+    "id": "hopper-backflip",
+    "task": "MuJoCo Hopper, three backflips",
+    "domain": "control",
+    "metric": "Success, 100 blind episodes",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Lijie Ding",
+    "origin": "third-party",
+    "bytes": 223,
+    "date": "2026-12-30",
+    "source": "https://github.com/ljding94/backflip-hl",
+    "code": "https://github.com/ljding94/backflip-hl",
+    "evidence": "code"
+  },
+  {
+    "id": "tiny-return",
+    "task": "Robot arm returning table-tennis shots",
+    "domain": "robotics",
+    "metric": "Balls returned, 935 attempts",
+    "unit": "%",
+    "direction": "higher",
+    "score": 80.53,
+    "by": "Wangyi Mei",
+    "origin": "third-party",
+    "date": "2026-12-29",
+    "source": "https://github.com/meiotoufa/tiny-return",
+    "post": "https://x.com/meiotoufa/status/2137907390301503522",
+    "code": "https://github.com/meiotoufa/tiny-return",
+    "evidence": "code",
+    "note": "753 of 935: 187 recorded shots with five noise seeds. An earlier split used some of the test shots."
+  },
+  {
+    "id": "tiny-2048",
+    "task": "2048 solver",
+    "domain": "games",
+    "metric": "Games that reach 2048",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.995,
+    "by": "Neel Ahuja",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "bytes": 337,
+    "date": "2026-12-29",
+    "source": "https://github.com/neelTheCoder/tiny-2048",
+    "post": "https://x.com/neelahuja123/status/2137975408578482280",
+    "code": "https://github.com/neelTheCoder/tiny-2048",
+    "evidence": "code",
+    "note": "19,999 of 20,000 games."
+  },
+  {
+    "id": "hl-lm",
+    "task": "TinyStoriesV2 language modeling",
+    "domain": "nlp",
+    "metric": "Validation bits per byte",
+    "direction": "lower",
+    "score": 0.862904,
+    "by": "Yiliu Dong",
+    "origin": "third-party",
+    "size": "15.4 MiB",
+    "date": "2026-12-31",
+    "source": "https://github.com/qianlihuang/hl-lm",
+    "code": "https://github.com/qianlihuang/hl-lm",
+    "evidence": "code",
+    "note": "Record 5 of an open pull-request leaderboard. It started at 1.947. A neural reference is planned."
+  },
+  {
+    "id": "mbpp-synth",
+    "task": "MBPP dev, program synthesis",
+    "domain": "nlp",
+    "metric": "Problems solved",
+    "unit": "%",
+    "direction": "higher",
+    "score": 27.8,
+    "by": "Chengxing Xie et al.",
+    "origin": "third-party",
+    "bytes": 7472,
+    "date": "2026-12-28",
+    "source": "https://x.com/Chengxing_Xie/status/2137469436512571750",
+    "post": "https://x.com/Chengxing_Xie/status/2137469436512571750",
+    "code": "https://gist.github.com/yitianlian/6025e9b20f884d1d9cb5fa85ba52a996",
+    "evidence": "code",
+    "note": "25 of 90 problems with one example and up to 32 tries."
+  },
+  {
+    "id": "langid-487",
+    "task": "Language identification, 20 languages",
+    "domain": "nlp",
+    "metric": "Macro F1",
+    "unit": "%",
+    "direction": "higher",
+    "score": 94.55,
+    "by": "heydengai",
+    "origin": "third-party",
+    "bytes": 487,
+    "date": "2026-12-28",
+    "source": "https://github.com/krisgale34/micro-langid",
+    "post": "https://x.com/heydengai/status/2137525329367589094",
+    "code": "https://github.com/krisgale34/micro-langid",
+    "evidence": "code"
+  },
+  {
+    "id": "kws-562",
+    "task": "Speech Commands v0.01, 12 classes",
+    "domain": "audio",
+    "metric": "Balanced accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 70.9,
+    "by": "LotusDecoder",
+    "origin": "third-party",
+    "bytes": 562,
+    "date": "2026-12-28",
+    "source": "https://x.com/LotusDecoder/status/2137430681869492327",
+    "post": "https://x.com/LotusDecoder/status/2137430865584238683",
+    "evidence": "post",
+    "note": "Speaker-disjoint test split. The full source is in the post."
+  },
+  {
+    "id": "denoise-761",
+    "task": "Streaming speech denoising, VoiceBank + DEMAND",
+    "domain": "audio",
+    "metric": "Mean SI-SDR gain",
+    "unit": "dB",
+    "direction": "higher",
+    "score": 5.82,
+    "by": "lkc",
+    "origin": "third-party",
+    "bytes": 761,
+    "date": "2026-12-28",
+    "source": "https://x.com/futurelkc/status/2137605320801472631",
+    "evidence": "post"
+  },
+  {
+    "id": "emg2pose-449",
+    "task": "emg2pose, wrist EMG to hand pose",
+    "domain": "science",
+    "metric": "Mean angular error, unseen users",
+    "unit": "°",
+    "direction": "lower",
+    "score": 11.24,
+    "by": "Alex Zhang",
+    "origin": "third-party",
+    "bytes": 449,
+    "date": "2026-12-29",
+    "source": "https://github.com/superabe/micro-emg2pose",
+    "post": "https://x.com/_d_zhang/status/2137839054968463744",
+    "code": "https://github.com/superabe/micro-emg2pose",
+    "evidence": "code",
+    "note": "A static hand scores 11.82° on the same windows.",
+    "caveat": "Published networks reach 7.3° to 8.9° with other window settings, so the author does not compare directly."
+  },
+  {
+    "id": "codefield-lego",
+    "task": "NeRF LEGO scene as code",
+    "domain": "generation",
+    "metric": "PSNR at 800×800",
+    "unit": "dB",
+    "direction": "higher",
+    "score": 30.035,
+    "by": "Yuxi Xiao",
+    "origin": "third-party",
+    "bytes": 29879,
+    "date": "2026-12-29",
+    "source": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/",
+    "post": "https://x.com/YuxiXiaohenry/status/2138040038772662619",
+    "code": "https://github.com/henry123-boy/heuristic-code-field",
+    "evidence": "code"
+  },
+  {
+    "id": "arc-hl",
+    "task": "ARC-AGI-1 training puzzles",
+    "domain": "reasoning",
+    "metric": "Puzzles solved, of 400",
+    "direction": "higher",
+    "score": 400,
+    "by": "carpenter-h",
+    "origin": "third-party",
+    "size": "69 KB",
+    "date": "2026-12-30",
+    "source": "https://github.com/carpenter-h/ARC-HL",
+    "code": "https://github.com/carpenter-h/ARC-HL",
+    "evidence": "code",
+    "caveat": "These are the puzzles the solver was built on. The author has not measured unseen puzzles."
+  },
+  {
+    "id": "inkmatch-omniglot",
+    "task": "Omniglot, 20-way one-shot",
+    "domain": "vision",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 97.25,
+    "baselines": [
+      {
+        "name": "CNN from scratch (Weng)",
+        "score": 93.25,
+        "kind": "neural"
+      },
+      {
+        "name": "Weng's Fisher + ridge program",
+        "score": 90.0,
+        "kind": "program"
+      }
+    ],
+    "by": "ArtificialZeng",
+    "origin": "third-party",
+    "date": "2026-12-30",
+    "source": "https://github.com/ArtificialZeng/InkMatch",
+    "code": "https://github.com/ArtificialZeng/InkMatch",
+    "evidence": "code",
+    "note": "The same 400 queries as the official result. On 1,880 fresh drawings this version gets 88.30%, with no baseline measured there.",
+    "caveat": "This variant was developed after the first look at these 400 queries. The version fixed beforehand gets 97.00%."
+  },
+  {
+    "id": "inkmatch-fashion",
+    "task": "Fashion-MNIST",
+    "domain": "vision",
+    "metric": "Accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.01,
+    "baselines": [
+      {
+        "name": "CNN from scratch (Weng)",
+        "score": 94.77,
+        "kind": "neural"
+      },
+      {
+        "name": "Weng's Fisher + ridge program",
+        "score": 93.61,
+        "kind": "program"
+      }
+    ],
+    "by": "ArtificialZeng",
+    "origin": "third-party",
+    "date": "2026-12-30",
+    "source": "https://github.com/ArtificialZeng/InkMatch",
+    "code": "https://github.com/ArtificialZeng/InkMatch",
+    "evidence": "code",
+    "note": "A 24-image lead over the CNN, which the author calls inconclusive."
+  },
+  {
+    "id": "ottoctrl-invertedpendulum",
+    "task": "MuJoCo InvertedPendulum-v5",
+    "domain": "control",
+    "suite": "mujoco-community",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 1000.0,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 1000.0,
+        "kind": "neural"
+      }
+    ],
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "size": "4 parameters",
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "note": "The same 256 seeds as the official table. The network score is taken from it."
+  },
+  {
+    "id": "ottoctrl-inverteddoublependulum",
+    "task": "MuJoCo InvertedDoublePendulum-v5",
+    "domain": "control",
+    "suite": "mujoco-community",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 9359.88,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 9355.98,
+        "kind": "neural"
+      }
+    ],
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "size": "6 parameters",
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "note": "The same 256 seeds as the official table. The network score is taken from it."
+  },
+  {
+    "id": "ottoctrl-swimmer",
+    "task": "MuJoCo Swimmer-v5",
+    "domain": "control",
+    "suite": "mujoco-community",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 374.01,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 316.08,
+        "kind": "neural"
+      }
+    ],
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "size": "38 parameters",
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "note": "The same 256 seeds as the official table. The network score is taken from it."
+  },
+  {
+    "id": "ottoctrl-walker2d",
+    "task": "MuJoCo Walker2d-v5",
+    "domain": "control",
+    "suite": "mujoco-community",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 4798.32,
+    "baselines": [
+      {
+        "name": "SAC, Minari checkpoint",
+        "score": 6955.86,
+        "kind": "neural"
+      }
+    ],
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "size": "107 parameters",
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "note": "The same 256 seeds as the official table. The network score is taken from it."
+  },
+  {
+    "id": "ottoctrl-halfcheetah",
+    "task": "MuJoCo HalfCheetah-v5",
+    "domain": "control",
+    "suite": "mujoco-community",
+    "metric": "Mean return",
+    "direction": "higher",
+    "score": 6681.31,
+    "baselines": [
+      {
+        "name": "TQC, Minari checkpoint",
+        "score": 17633.86,
+        "kind": "neural"
+      }
+    ],
+    "by": "ottoctrl",
+    "origin": "third-party",
+    "size": "568 parameters",
+    "date": "2026-12-29",
+    "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "code": "https://github.com/ottoctrl/zero-nn-humanoid",
+    "evidence": "code",
+    "note": "The same 256 seeds as the official table. The network score is taken from it."
+  },
+  {
+    "id": "li-face16k",
+    "task": "300-W face landmarks",
+    "domain": "vision",
+    "metric": "Normalized mean error",
+    "unit": "%",
+    "direction": "lower",
+    "score": 6.36,
+    "baselines": [
+      {
+        "name": "PFLD 0.25X (2019)",
+        "score": 4.02,
+        "kind": "neural"
+      },
+      {
+        "name": "SDM (2013)",
+        "score": 7.5,
+        "kind": "classical"
+      }
+    ],
+    "by": "Xiaoben Li",
+    "origin": "third-party",
+    "bytes": 15076,
+    "date": "2026-12-29",
+    "source": "https://github.com/XiaobenLi00/tiny-face-landmarks",
+    "code": "https://github.com/XiaobenLi00/tiny-face-landmarks",
+    "evidence": "code",
+    "note": "A 4,070-byte version gets 7.26%.",
+    "caveat": "Face boxes may differ from the ones in the PFLD paper, so the comparison is approximate."
+  },
+  {
+    "id": "algodig-words",
+    "task": "Spoken words in 15 languages, 10-way",
+    "domain": "audio",
+    "metric": "Mean accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 85.65,
+    "baselines": [
+      {
+        "name": "Bidirectional GRU, mean of 3 runs",
+        "score": 85.52,
+        "kind": "neural"
+      }
+    ],
+    "by": "nickfast2025",
+    "origin": "third-party",
+    "model": "Codex",
+    "date": "2026-12-30",
+    "source": "https://github.com/nickfast2025/AlgoDig",
+    "code": "https://github.com/nickfast2025/AlgoDig",
+    "evidence": "code",
+    "caveat": "When the GRU gets the same three time windows, the author finds no clear difference (interval −0.29 to +0.72 points)."
+  },
+  {
+    "id": "li-mnist-979",
+    "task": "MNIST in under 1,000 bytes",
+    "domain": "vision",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.7,
+    "baselines": [
+      {
+        "name": "Shared-kernel CNN, 978 B",
+        "score": 99.16,
+        "kind": "neural"
+      }
+    ],
+    "by": "Jiufeng Li",
+    "origin": "third-party",
+    "bytes": 979,
+    "date": "2026-12-28",
+    "source": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets",
+    "code": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets",
+    "evidence": "code",
+    "note": "The author built both programs, one byte apart in size."
+  },
+  {
+    "id": "wang-imagenet10",
+    "task": "10-class ImageNet, symbolic rules",
+    "domain": "vision",
+    "metric": "Validation top-1",
+    "unit": "%",
+    "direction": "higher",
+    "score": 51.9,
+    "baselines": [
+      {
+        "name": "Small CNN",
+        "score": 71.8,
+        "kind": "neural"
+      }
+    ],
+    "by": "Xisen Wang",
+    "origin": "third-party",
+    "model": "Claude Code + Codex",
+    "date": "2026-05-25",
+    "source": "https://github.com/xisen-w/hl-imagenet",
+    "post": "https://x.com/learningPikachu/status/2058748470299619503",
+    "code": "https://github.com/xisen-w/hl-imagenet",
+    "evidence": "code",
+    "note": "The best-generalizing version. Adding more rules raised training accuracy from 55.4% to 84.0% and lowered validation accuracy to 50.5%."
+  },
+  {
+    "id": "mnist-cranmer-154",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.11,
+    "by": "Miles Cranmer",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra + PySR",
+    "language": "Python + NumPy",
+    "bytes": 154,
+    "date": "2026-12-27",
+    "source": "https://x.com/MilesCranmer/status/2137236204248764563",
+    "evidence": "code",
+    "note": "The post that started the race."
+  },
+  {
+    "id": "mnist-solstice-147",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.26,
+    "by": "aiusecaneverything",
+    "origin": "third-party",
+    "language": "Python + NumPy",
+    "bytes": 147,
+    "date": "2026-12-27",
+    "source": "https://x.com/SolsticeEm73365/status/2137307196853739661",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-ajanraj-143",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.31,
+    "by": "AjanRaj",
+    "origin": "third-party",
+    "language": "Python + PyLab",
+    "bytes": 143,
+    "date": "2026-12-28",
+    "source": "https://x.com/ajanraj25/status/2137349217542668606",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-solstice-130",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.66,
+    "by": "aiusecaneverything",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 130,
+    "date": "2026-12-28",
+    "source": "https://x.com/SolsticeEm73365/status/2137352725448818863",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-wolfino-128",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.66,
+    "by": "Wolfino",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 128,
+    "date": "2026-12-28",
+    "source": "https://x.com/_Wolfino/status/2137360517400588661",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-solstice-128",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 97.18,
+    "by": "aiusecaneverything",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 128,
+    "date": "2026-12-28",
+    "source": "https://x.com/SolsticeEm73365/status/2137418730401599770",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-evgeniy-96",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.13,
+    "by": "Eugenio",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 96,
+    "date": "2026-12-28",
+    "source": "https://x.com/ke_vgeniy/status/2137479075799208140",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-solstice-89",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.28,
+    "by": "aiusecaneverything",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 89,
+    "date": "2026-12-28",
+    "source": "https://x.com/SolsticeEm73365/status/2137418730401599770",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-wang-87",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.06,
+    "by": "Yen-Jen Wang",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 87,
+    "date": "2026-12-28",
+    "source": "https://x.com/wangyenjen/status/2137519864122359994",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-mancer-80",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.26,
+    "by": "MancerAI",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 80,
+    "date": "2026-12-29",
+    "source": "https://x.com/MancerAI_/status/2137703007429263416",
+    "code": "https://github.com/Paulander/mnist-146/tree/transpose",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-basandrai-78",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.08,
+    "by": "Angad Basandrai",
+    "origin": "third-party",
+    "language": "Jelly",
+    "bytes": 78,
+    "date": "2026-12-29",
+    "source": "https://x.com/AngadBasandrai/status/2137844243133784074",
+    "code": "https://github.com/AngadBasandrai/mnist-78",
+    "evidence": "code"
+  },
+  {
+    "id": "mnist-csgbwk-48",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.35,
+    "by": "csgm",
+    "origin": "third-party",
+    "language": "λM",
+    "bytes": 48,
+    "date": "2026-12-28",
+    "source": "https://x.com/csgbwk/status/2137662107156095231",
+    "evidence": "code",
+    "caveat": "λM is a minimal lambda-calculus language, so more of the work sits in the interpreter."
+  },
+  {
+    "id": "mnist-joshi-32",
+    "task": "MNIST, smallest program above 95%",
+    "domain": "vision",
+    "suite": "mnist-95",
+    "metric": "Test accuracy",
+    "unit": "%",
+    "direction": "higher",
+    "score": 95.18,
+    "by": "Prateek Joshi",
+    "origin": "third-party",
+    "language": "Bit-packed model",
+    "bytes": 32,
+    "date": "2026-12-29",
+    "source": "https://x.com/PrateekVJoshi/status/2137722802421842348",
+    "evidence": "code",
+    "caveat": "The 32 bytes are packed bits that need a separate decoder, which is not counted."
+  },
+  {
+    "id": "five-cheng-999",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.8,
+    "by": "Zhenglin Cheng",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Point cloud",
+    "bytes": 999,
+    "date": "2026-12-29",
+    "source": "https://x.com/cheng_zhenglin/status/2137841881212150237",
+    "evidence": "post",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "100% standard, 99.8% shifted",
+      "url": "https://x.com/Trinkle23897/status/2138187184964256041"
+    },
+    "note": "About 3 hours of agent time. The score shown is the shifted result of the recheck."
+  },
+  {
+    "id": "five-pzm-1449",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "PzMNo1",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "trials": 500,
+    "bytes": 1449,
+    "date": "2026-12-31",
+    "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
+    "code": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
+    "evidence": "code",
+    "note": "A 4,391-byte version works from RGB and passed 50 of 50."
+  },
+  {
+    "id": "five-yq-1593",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "YQ",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 2100,
+    "bytes": 1593,
+    "date": "2026-12-30",
+    "source": "https://github.com/jiayaoqijia/jepa-rgb",
+    "post": "https://x.com/yq_acc/status/2138245333553676494",
+    "code": "https://github.com/jiayaoqijia/jepa-rgb",
+    "evidence": "code",
+    "note": "Runs in the simulator published by Brian Muen."
+  },
+  {
+    "id": "five-peng-1827",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "geraldpeng6",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 2500,
+    "bytes": 1827,
+    "date": "2026-12-31",
+    "source": "https://github.com/geraldpeng6/robot-homework",
+    "code": "https://github.com/geraldpeng6/robot-homework",
+    "evidence": "code",
+    "note": "A 2,862-byte version also handles any starting angle."
+  },
+  {
+    "id": "five-muen-2265",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.94,
+    "by": "Brian Muen",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 3500,
+    "bytes": 2265,
+    "date": "2026-12-29",
+    "source": "https://github.com/brian-muen/2265",
+    "post": "https://x.com/brianmuen/status/2137909978983747622",
+    "code": "https://github.com/brian-muen/2265",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "Listed as fully solved",
+      "url": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "caveat": "The author later reported that it starts to fail when objects are turned by ±60° instead of ±37°."
+  },
+  {
+    "id": "five-dong-2985",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Yiru Dong",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "input": "Simulator state",
+    "trials": 3000,
+    "bytes": 2985,
+    "date": "2026-12-30",
+    "source": "https://github.com/moyi-dong/jepa-2985",
+    "code": "https://github.com/moyi-dong/jepa-2985",
+    "evidence": "code"
+  },
+  {
+    "id": "five-chen-3517",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Ling-Hao Chen",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "bytes": 3517,
+    "date": "2026-12-29",
+    "source": "https://github.com/LinghaoChan/code2jepa",
+    "post": "https://x.com/Evan_THU/status/2137812814526099468",
+    "code": "https://github.com/LinghaoChan/code2jepa",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "100% standard, 100% shifted",
+      "url": "https://x.com/Trinkle23897/status/2138187184964256041"
+    },
+    "note": "The score shown is the result of the recheck."
+  },
+  {
+    "id": "five-cooleryu-3550",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "cooleryu",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 2000,
+    "bytes": 3550,
+    "date": "2026-12-30",
+    "source": "https://github.com/cooleryu/hl-jepa",
+    "code": "https://github.com/cooleryu/hl-jepa",
+    "evidence": "code"
+  },
+  {
+    "id": "five-lihua-3658",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Lihua",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "trials": 2500,
+    "bytes": 3658,
+    "date": "2026-12-30",
+    "source": "https://github.com/LIHUA919/piper-heuristics",
+    "code": "https://github.com/LIHUA919/piper-heuristics",
+    "evidence": "code"
+  },
+  {
+    "id": "five-shi-4057",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Yubin Shi",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 5000,
+    "bytes": 4057,
+    "date": "2026-12-30",
+    "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb",
+    "post": "https://x.com/Yubin_Shi1101/status/2138374959122833577",
+    "code": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb",
+    "evidence": "code"
+  },
+  {
+    "id": "five-zhao-4335",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.92,
+    "by": "Haochen Zhao",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 25000,
+    "bytes": 4335,
+    "date": "2026-12-29",
+    "source": "https://github.com/HaochenZhao/myjepa",
+    "post": "https://x.com/zhao_vector/status/2137904726234841173",
+    "code": "https://github.com/HaochenZhao/myjepa",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "Listed as fully solved",
+      "url": "https://x.com/Trinkle23897/status/2138156935421755597"
+    }
+  },
+  {
+    "id": "five-erwin-4489",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.5,
+    "by": "Erwin",
+    "origin": "third-party",
+    "model": "Gemini Neon + Helium",
+    "input": "RGB",
+    "trials": 200,
+    "bytes": 4489,
+    "date": "2026-12-30",
+    "source": "https://github.com/DrErwin/heuristic-jepa-3d",
+    "post": "https://x.com/ErwinWu000/status/2138205387476349192",
+    "code": "https://github.com/DrErwin/heuristic-jepa-3d",
+    "evidence": "code"
+  },
+  {
+    "id": "five-evil-4564",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.9,
+    "by": "evildoer798",
+    "origin": "third-party",
+    "input": "Simulator state",
+    "trials": 1000,
+    "bytes": 4564,
+    "date": "2026-12-30",
+    "source": "https://github.com/evildoer798/heuristic-learning-five-tasks",
+    "code": "https://github.com/evildoer798/heuristic-learning-five-tasks",
+    "evidence": "code"
+  },
+  {
+    "id": "five-hhfbm-4856",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "HHFBM",
+    "origin": "third-party",
+    "model": "Codex",
+    "input": "RGB",
+    "trials": 5000,
+    "bytes": 4856,
+    "date": "2026-12-30",
+    "source": "https://github.com/HHFBM/jepa-hl",
+    "code": "https://github.com/HHFBM/jepa-hl",
+    "evidence": "code",
+    "note": "The program is told which task is running."
+  },
+  {
+    "id": "five-tang-4868",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.8,
+    "by": "ZhTang",
+    "origin": "third-party",
+    "trials": 1000,
+    "bytes": 4868,
+    "date": "2026-12-29",
+    "source": "https://x.com/ZenghaoTang/status/2137949095679443322",
+    "evidence": "post",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "100% standard, 100% shifted",
+      "url": "https://x.com/Trinkle23897/status/2138187184964256041"
+    }
+  },
+  {
+    "id": "five-gao-4918",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.8,
+    "by": "Yipeng Gao",
+    "origin": "third-party",
+    "bytes": 4918,
+    "date": "2026-12-29",
+    "source": "https://gaoypeng.github.io/code-solve-jepa/",
+    "post": "https://x.com/GaoYipeng/status/2137851072702255502",
+    "code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "Earbud task 96.67% standard, 96% shifted, the rest 100%",
+      "url": "https://x.com/Trinkle23897/status/2138156935421755597"
+    }
+  },
+  {
+    "id": "five-lonietzzz-4948",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.8,
+    "by": "lonietzzz",
+    "origin": "third-party",
+    "model": "Codex",
+    "input": "RGB",
+    "trials": 6000,
+    "bytes": 4948,
+    "date": "2026-12-29",
+    "source": "https://github.com/ziangit/5kb-robot",
+    "post": "https://x.com/lonietzzz/status/2137836300619370619",
+    "code": "https://github.com/ziangit/5kb-robot",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "Listed as fully solved",
+      "url": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "note": "The score shown is the worst group, 998 of 1,000."
+  },
+  {
+    "id": "five-wang-4999",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.5,
+    "by": "Will Wang",
+    "origin": "third-party",
+    "model": "Claude",
+    "input": "RGB",
+    "trials": 2500,
+    "bytes": 4999,
+    "date": "2026-12-31",
+    "source": "https://github.com/weivwang/camera-only-arms",
+    "code": "https://github.com/weivwang/camera-only-arms",
+    "evidence": "code",
+    "note": "2,487 of 2,500."
+  },
+  {
+    "id": "five-cai-5081",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Jiaren Cai",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "trials": 5000,
+    "bytes": 5081,
+    "date": "2026-12-30",
+    "source": "https://github.com/copula-lab/intact-zero-hl",
+    "post": "https://x.com/JiarenCai/status/2138191007573536931",
+    "code": "https://github.com/copula-lab/intact-zero-hl",
+    "evidence": "code",
+    "note": "The first version, 5,099 bytes, failed the recheck when the cube was moved. This is the fixed version."
+  },
+  {
+    "id": "five-yuer-5100",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.3,
+    "by": "Sam (ICOSIA)",
+    "origin": "third-party",
+    "model": "Gemini Neon",
+    "trials": 1000,
+    "bytes": 5100,
+    "date": "2026-12-30",
+    "source": "https://x.com/mylanyuer/status/2138126863172247586",
+    "evidence": "post"
+  },
+  {
+    "id": "five-li-6287",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 100,
+    "by": "Jiufeng Li",
+    "origin": "third-party",
+    "model": "GPT-6.3 Astra",
+    "trials": 500,
+    "bytes": 6287,
+    "date": "2026-12-29",
+    "source": "https://github.com/CoreSheep/code-to-jepa-without-nn",
+    "post": "https://x.com/jiufeng0924/status/2137948968050975193",
+    "code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
+    "evidence": "code",
+    "recheck": {
+      "by": "Jiayi Weng",
+      "result": "Listed as fully solved",
+      "url": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "note": "The byte count for the five tasks is from the recheck. The repository adds a pen spin and Breakout."
+  },
+  {
+    "id": "five-deng-12kb",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 99.8,
+    "by": "Jiaxin Deng",
+    "origin": "third-party",
+    "model": "Claude",
+    "trials": 2500,
+    "date": "2026-12-29",
+    "source": "https://x.com/Luckystrik59211/status/2137864788151808078",
+    "evidence": "post",
+    "note": "About 12 KB. Five tasks with 500 fresh seeds each: 100, 99.2, 99.8, 100 and 100%."
+  },
+  {
+    "id": "five-demoparty-26071",
+    "task": "Five-task two-arm challenge",
+    "domain": "robotics",
+    "suite": "five-tasks",
+    "metric": "Success over all reported trials",
+    "unit": "%",
+    "direction": "higher",
+    "score": 97.67,
+    "by": "code_z",
+    "origin": "third-party",
+    "input": "RGB",
+    "trials": 1200,
+    "date": "2026-12-30",
+    "source": "https://cheng-haha.github.io/DemoParty/",
+    "post": "https://x.com/z_code68632/status/2138273722075418943",
+    "code": "https://github.com/cheng-haha/DemoParty",
+    "evidence": "code",
+    "note": "About 26 KB. Four tasks, two simulated YAM arms, including random geometry."
+  }
+]

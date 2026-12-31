@@ -1,0 +1,43 @@
+name: Add a result
+description: Share a heuristic learning result, good or bad
+title: "Result: "
+labels: [new result]
+body:
+  - type: input
+    id: task
+    attributes: {label: Task or dataset, placeholder: CIFAR-10}
+    validations: {required: true}
+  - type: input
+    id: score
+    attributes: {label: Metric and score of the program, placeholder: "Test accuracy, 91.2%"}
+    validations: {required: true}
+  - type: textarea
+    id: baselines
+    attributes: {label: Baselines and their scores, description: Name the strongest neural network you know of on the same test., placeholder: "ResNet-20, 91.7%, https://..."}
+  - type: input
+    id: source
+    attributes: {label: Link to the source, description: A repository, paper, article or post where the number appears.}
+    validations: {required: true}
+  - type: input
+    id: author
+    attributes: {label: Who made it}
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: Model that wrote the program, placeholder: Claude Opus 5.6}
+  - type: input
+    id: size
+    attributes: {label: Size and cost, placeholder: "48,213 bytes, about $40"}
+  - type: input
+    id: date
+    attributes: {label: Date published, placeholder: "2027-01-02"}
+  - type: textarea
+    id: caveats
+    attributes: {label: What should readers know?, description: Test protocol, tuning on the test set, differences from the baseline setup.}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - {label: The program that makes the prediction contains no neural network., required: true}
+        - {label: The numbers appear in the linked source., required: true}

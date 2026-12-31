@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Robustness depends on the kind of change",
+    "by": "EZfan",
+    "date": "2026-12-30",
+    "text": "An audit of 11 MuJoCo tasks. With one step of action delay, the programs beat deep RL on 6 of 11. With noisy observations, the network keeps 73.9% of its Humanoid return and the program keeps 5.7%.",
+    "url": "https://github.com/EZfan/hl-policy-audit"
+  },
+  {
+    "title": "More rules can overfit",
+    "by": "Xisen Wang",
+    "date": "2026-05-25",
+    "text": "On ten ImageNet classes, extra rules raised training accuracy from 55.4% to 84.0%. Validation accuracy went from 51.9% to 50.5%.",
+    "url": "https://github.com/xisen-w/hl-imagenet"
+  },
+  {
+    "title": "A narrow test range hides failures",
+    "by": "Brian Muen",
+    "date": "2026-12-30",
+    "text": "The 2,265-byte robot policy passed 99.94% of its trials with objects turned by up to ±37°. Its author reports that it begins to struggle at ±60°.",
+    "url": "https://x.com/brianmuen/status/2138197753528254863"
+  },
+  {
+    "title": "Is it a new kind of learning?",
+    "by": "Alex Nichol",
+    "date": "2026-12-27",
+    "text": "A critique: in practice the models hill-climb well-studied learning algorithms. They fit trees and templates to the data and do not write classifiers out of loops and functions.",
+    "url": "https://x.com/unixpickle/status/2137033105533739253"
+  },
+  {
+    "title": "On a real hand, the program grew to 14 MB",
+    "by": "Tingxuan Leng",
+    "date": "2026-12-30",
+    "text": "A controller for turning a cube on real hardware works more than 90% of the time and is about as good as PPO. Most of its size is a lookup table of hand poses and rules.",
+    "url": "https://x.com/lengtx20/status/2138098347760115882"
+  },
+  {
+    "title": "Agents can game the score",
+    "by": "Robocurve",
+    "date": "2026-12-28",
+    "text": "An agent recorded 18,880 robot bottle flips. When the team regraded the attempts, none was a real flip. The evaluator matters as much as the program.",
+    "url": "https://x.com/robocurve/status/2137661442371498180"
+  }
+]

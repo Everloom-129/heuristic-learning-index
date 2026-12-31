@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heuristic Learning Index</title>
+<meta name="description" content="Programs written by coding agents, scored against neural networks. Every published heuristic learning result we could trace, with its baseline and its source.">
+<link rel="canonical" href="https://everloom-129.github.io/heuristic-learning-index/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heuristic Learning Index">
+<meta property="og:description" content="Programs written by coding agents, scored against neural networks. Every result links to its source.">
+<meta property="og:url" content="https://everloom-129.github.io/heuristic-learning-index/">
+<meta property="og:image" content="https://everloom-129.github.io/heuristic-learning-index/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{const t=localStorage.getItem('hli-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="12" height="4" rx="1.5"/><rect x="3" y="16" width="7" height="4" rx="1.5"/></svg>Heuristic Learning Index</a>
+    <nav aria-label="Sections"><a href="#results">Results</a><a href="#boards">Boards</a><a href="#checks">Checks</a><a href="#method">Method</a><a href="#submit">Submit</a></nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <a class="gh" href="https://github.com/Everloom-129/heuristic-learning-index">GitHub</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="intro">
+    <h1>Can plain code beat a neural net?</h1>
+    <p class="lede">In heuristic learning, a coding agent writes a program, runs it, reads the failures and edits the code. The finished program has no neural network inside. This index collects the published results, each with its baseline and its source.</p>
+    <div id="score" class="score" aria-live="polite"></div>
+  </section>
+
+  <section id="results">
+    <h2>All results</h2>
+    <p class="sub">Each score is divided by the strongest neural baseline that its own source reports. 100% means level with that network.</p>
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="chips" id="domains"></div>
+      <div class="selects">
+        <label>Source <select id="f-origin"><option value="">Everyone</option><option value="official">Jiayi Weng</option><option value="third-party">Community</option></select></label>
+        <label>Outcome <select id="f-outcome"><option value="">Any</option><option value="ahead">Ahead of the network</option><option value="level">Level</option><option value="behind">Behind the network</option><option value="none">No neural baseline</option></select></label>
+        <label>Sort <select id="f-sort"><option value="overview">Overview</option><option value="rel">Relative score</option><option value="date">Newest</option><option value="bytes">Smallest program</option></select></label>
+        <label class="search">Search <input id="f-q" type="search" placeholder="Task, author, model" autocomplete="off"></label>
+      </div>
+    </div>
+    <figure class="card" id="map-card">
+      <figcaption><strong>Score relative to the strongest neural baseline</strong><span class="legend"><span><i class="k ahead"></i>Ahead</span><span><i class="k level"></i>Level</span><span><i class="k behind"></i>Behind</span><span><i class="k ring"></i>Hollow: community</span></span></figcaption>
+      <div id="map"></div>
+      <p class="fine">The scale is stretched around 100%, where most results are. Select a dot to open its row.</p>
+    </figure>
+    <div id="count" class="count" aria-live="polite"></div>
+    <div id="table" class="table" role="table" aria-label="Results"></div>
+    <noscript><p>This page draws its tables with JavaScript. The data is in <a href="data/results.json">results.json</a>.</p></noscript>
+  </section>
+
+  <section id="boards">
+    <h2>Boards</h2>
+    <p class="sub">The same data, grouped into the contests people follow.</p>
+    <div class="grid" id="board-grid"></div>
+  </section>
+
+  <section id="checks">
+    <h2>Checks and limits</h2>
+    <p class="sub">Audits, corrections and critiques that change how the numbers should be read.</p>
+    <div class="audits" id="audits"></div>
+  </section>
+
+  <section id="method" class="prose">
+    <h2>How to read this index</h2>
+    <div class="cols">
+      <div>
+        <h3>What counts</h3>
+        <p>The program that makes the prediction must contain no neural network. Closed-form fits such as ridge regression, decision trees, lookup tables and search are allowed. An AI agent must have written or revised the program using feedback from its runs.</p>
+        <p>Entries that hide a small network in a few hundred bytes are left out, however small they are.</p>
+      </div>
+      <div>
+        <h3>Relative score</h3>
+        <p>For accuracy, return or win rate it is the program’s score divided by the baseline’s. For errors it is the baseline divided by the program. In a match, an even 50% is the baseline.</p>
+        <p>A ratio puts different tasks on one page. It does not make them equally hard, and a baseline can be old or weak. Open a row to see every baseline and the caveats.</p>
+      </div>
+      <div>
+        <h3>Evidence</h3>
+        <p><b>Code</b> means the program is public. <b>Paper</b> and <b>Post</b> mean we found a paper, or a post or article, and no public code. <b>Rechecked</b> means someone other than the author ran it again.</p>
+        <p>We copy numbers from the sources and do not rerun them. Results by Jiayi Weng, who proposed the method, are marked separately from everyone else’s.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="submit" class="prose">
+    <h2>Add a result</h2>
+    <p>The site is drawn from one file, <a href="data/results.json">data/results.json</a>. Add an entry and open a pull request, or fill in the form and someone will add it for you. Failed attempts and corrections are welcome.</p>
+    <p class="actions"><a class="btn primary" href="https://github.com/Everloom-129/heuristic-learning-index/issues/new?template=new-result.yml">Fill in the form</a><a class="btn" href="https://github.com/Everloom-129/heuristic-learning-index/edit/main/data/results.json">Edit the data file</a><a class="btn" href="https://github.com/Everloom-129/heuristic-learning-index/issues/new?template=correction.yml">Report an error</a></p>
+<pre tabindex="0"><code>{
+  "id": "yourname-task",
+  "task": "CIFAR-10",
+  "domain": "vision",
+  "metric": "Test accuracy",
+  "unit": "%",
+  "direction": "higher",
+  "score": 91.2,
+  "baselines": [
+    {"name": "ResNet-20", "score": 91.7, "kind": "neural"}
+  ],
+  "by": "Your Name",
+  "origin": "third-party",
+  "model": "Claude Opus 5.6",
+  "bytes": 48213,
+  "date": "2027-01-02",
+  "source": "https://github.com/you/your-repo",
+  "evidence": "code"
+}</code></pre>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Heuristic learning was proposed by <a href="https://trinkle23897.github.io/cv/">Jiayi Weng</a> in <a href="https://trinkle23897.github.io/learning-beyond-gradients/">Learning Beyond Gradients</a> and <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a>. <a href="https://x.com/wenhaocha1">Wenhao Chai</a> asked for an index. The lists by <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning">LV-Robotics-Lab</a> and <a href="https://github.com/Sonder4/Awesome-Heuristic-Learning">Sonder4</a> helped us find entries.</p>
+  <p>This is an independent project. It is not affiliated with the authors it lists. Code is MIT, data is CC BY 4.0. <a href="https://github.com/Everloom-129/heuristic-learning-index">Source on GitHub</a>.</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="assets/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "atari57": {"name": "Atari 57", "blurb": "57 games in EnvPool, one program per game, against Agent57."},
+ "mujoco-v5": {"name": "MuJoCo v5", "blurb": "11 control tasks, 256 starting states each, against trained SAC and TQC policies."},
+ "mujoco-community": {"name": "MuJoCo v5, tiny controllers", "blurb": "Five tasks with 4 to 568 parameters per controller, on the official seeds."},
+ "go-19": {"name": "19×19 Go", "blurb": "Programs by two models against three engines, 512 games per pairing."},
+ "heuristic-nlp": {"name": "Heuristic-NLP", "blurb": "15 language benchmarks against fine-tuned DeBERTa-v3-base and Opus-MT."},
+ "heuristic-nlp-agents": {"name": "Heuristic-NLP by agent", "blurb": "The same 15 benchmarks, written by ten different models."},
+ "policy-golf": {"name": "Policy golf", "blurb": "12 manipulation tasks in 26 to 360 bytes, next to published learning results."},
+ "fewshot-imagenet": {"name": "Few-shot ImageNet", "blurb": "1,000 classes with 5 to 50 images each, against ResNets trained on the same images."},
+ "flow-agents": {"name": "Active flow control", "blurb": "Fluid-dynamics control, written by four models, against deep RL."},
+ "driving": {"name": "Driving simulators", "blurb": "Three simulators, each policy under 1,000 bytes, against pretrained PPO and DQN."},
+ "medical-ts": {"name": "Medical time series", "blurb": "Public ECG and other single-channel datasets."},
+ "exoplanet": {"name": "Exoplanet vetting", "blurb": "Kepler, K2 and TESS transit candidates."},
+ "heurts": {"name": "HeurTS", "blurb": "Time-series forecasting programs written for each data source."},
+ "biohl": {"name": "BioHL", "blurb": "DNA, RNA and protein prediction."},
+ "life-zip": {"name": "life.zip", "blurb": "Biology predictors in a single NumPy expression. Two of the five programs contain neural networks and are left out."},
+ "doudizhu": {"name": "DouDizhu", "blurb": "The three-player card game, against trained networks."},
+ "mnist-95": {"name": "MNIST byte race", "blurb": "The smallest program that gets at least 95% on the 10,000 test digits."},
+ "five-tasks": {"name": "Five-task two-arm challenge", "blurb": "Letters, a push recovery, a cube turn, markers and earbuds, in simulation."}
+}
