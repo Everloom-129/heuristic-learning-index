@@ -6724,5 +6724,58 @@
     "evidence": "post",
     "tie": "cited",
     "note": "One continuous run without a fall."
+  },
+  {
+    "id": "zeroweight-controls-challenge",
+    "task": "comma.ai Controls Challenge v2",
+    "domain": "control",
+    "metric": "Total cost, 5,000 segments",
+    "direction": "lower",
+    "score": 46.613,
+    "baselines": [
+      {
+        "name": "CEM MPC + BC transformer (JasonMo123)",
+        "score": 33.595,
+        "kind": "neural"
+      },
+      {
+        "name": "PPO + MPC (utkarshgill)",
+        "score": 42.206,
+        "kind": "neural"
+      },
+      {
+        "name": "Gauss-Newton MPC (kaileh57)",
+        "score": 44.32,
+        "kind": "classical"
+      },
+      {
+        "name": "PPO (bheijden)",
+        "score": 45.756,
+        "kind": "neural"
+      },
+      {
+        "name": "ML PID (jonoomph)",
+        "score": 50.633,
+        "kind": "neural"
+      },
+      {
+        "name": "Default PID",
+        "score": 110.255,
+        "kind": "classical"
+      }
+    ],
+    "by": "ZeroWeight",
+    "origin": "third-party",
+    "tie": "named",
+    "evidence": "code",
+    "model": "GPT-6.3 Astra",
+    "bytes": 14529,
+    "language": "Python + NumPy",
+    "trials": 5000,
+    "date": "2027-01-01",
+    "source": "https://github.com/duanfuxiang0/zeroweight-controls",
+    "code": "https://github.com/duanfuxiang0/zeroweight-controls",
+    "note": "Receding-horizon LPV MPC with closed-loop FIR residual compensation (0.25 ms P95 step latency). Archived leaderboard entries using offline per-segment action optimization or simulator RNG probing are excluded as non-causal.",
+    "caveat": "Evaluated locally on the official 5,000 segments because the upstream leaderboard is archived. R5 used disjoint dev routes, though its R4 seed controller had prior overlap with the 5,000-segment set."
   }
 ]
