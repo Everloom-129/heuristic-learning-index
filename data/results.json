@@ -5239,13 +5239,19 @@
     "metric": "Mean accuracy, 15 corruptions",
     "unit": "%",
     "direction": "higher",
-    "score": 96.06,
+    "score": 98.22,
     "baselines": [
       {
         "name": "CNN trained on the corruptions (Mu & Gilmer)",
         "score": 98.0,
         "kind": "neural",
         "url": "https://arxiv.org/abs/1906.02337"
+      },
+      {
+        "name": "CNN adapted to each corruption (SHOT)",
+        "score": 97.7,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2107.05446"
       },
       {
         "name": "CNN with adversarial noise (Rusak et al.)",
@@ -5274,8 +5280,8 @@
     "code": "https://github.com/kayuksel/robust-mnist",
     "evidence": "code",
     "tie": "named",
-    "note": "Image rules and closed-form kernel ridge, fitted on clean digits only. The same program scores 99.1% on clean MNIST.",
-    "caveat": "The agent saw these corruption types on training images while designing the program. A CNN with ordinary augmentation still beats it on noise and occlusion."
+    "note": "Image-repair rules and closed-form kernel ridge over stored digits, fitted on clean digits and altered copies of them. The same program scores 99.55% on clean MNIST.",
+    "caveat": "The agent saw these corruption types on training digits and wrote rules for some of them. Training includes copies with noise, blur, shifts and erased boxes."
   },
   {
     "id": "wang-imagenet10",
