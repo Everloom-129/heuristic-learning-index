@@ -5233,6 +5233,51 @@
     "note": "The author built both programs, one byte apart in size."
   },
   {
+    "id": "yuksel-mnist-c",
+    "task": "MNIST-C, corrupted digits",
+    "domain": "vision",
+    "metric": "Mean accuracy, 15 corruptions",
+    "unit": "%",
+    "direction": "higher",
+    "score": 96.06,
+    "baselines": [
+      {
+        "name": "CNN trained on the corruptions (Mu & Gilmer)",
+        "score": 98.0,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1906.02337"
+      },
+      {
+        "name": "CNN with adversarial noise (Rusak et al.)",
+        "score": 92.4,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2001.06057"
+      },
+      {
+        "name": "CNN, clean training (Mu & Gilmer)",
+        "score": 91.21,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1906.02337"
+      },
+      {
+        "name": "80-byte Jelly program",
+        "score": 80.7,
+        "kind": "program",
+        "url": "https://github.com/Paulander/mnist-146/tree/transpose"
+      }
+    ],
+    "by": "Kamer Ali Yuksel",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2027-01-02",
+    "source": "https://github.com/kayuksel/robust-mnist",
+    "code": "https://github.com/kayuksel/robust-mnist",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Image rules and closed-form kernel ridge, fitted on clean digits only. The same program scores 99.1% on clean MNIST.",
+    "caveat": "The agent saw these corruption types on training images while designing the program. A CNN with ordinary augmentation still beats it on noise and occlusion."
+  },
+  {
     "id": "wang-imagenet10",
     "task": "10-class ImageNet, symbolic rules",
     "domain": "vision",
