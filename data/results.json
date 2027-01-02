@@ -5233,6 +5233,126 @@
     "note": "The author built both programs, one byte apart in size."
   },
   {
+    "id": "yuksel-mnist-c",
+    "task": "MNIST-C, corrupted digits",
+    "domain": "vision",
+    "suite": "robust-mnist",
+    "metric": "Mean accuracy, 15 corruptions",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.22,
+    "baselines": [
+      {
+        "name": "CNN trained on the corruptions (Mu & Gilmer)",
+        "score": 98.0,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1906.02337"
+      },
+      {
+        "name": "CNN adapted to each corruption (SHOT)",
+        "score": 97.7,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2107.05446"
+      },
+      {
+        "name": "CNN with adversarial noise (Rusak et al.)",
+        "score": 92.4,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/2001.06057"
+      },
+      {
+        "name": "CNN, clean training (Mu & Gilmer)",
+        "score": 91.21,
+        "kind": "neural",
+        "url": "https://arxiv.org/abs/1906.02337"
+      },
+      {
+        "name": "80-byte Jelly program",
+        "score": 80.7,
+        "kind": "program",
+        "url": "https://github.com/Paulander/mnist-146/tree/transpose"
+      }
+    ],
+    "by": "Kamer Ali Yuksel",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2027-01-02",
+    "source": "https://github.com/kayuksel/robust-mnist",
+    "code": "https://github.com/kayuksel/robust-mnist",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Image-repair rules and closed-form kernel ridge over stored digits, fitted on clean digits and altered copies of them. The same program scores 99.55% on clean MNIST.",
+    "caveat": "The agent saw these corruption types on training digits and wrote rules for some of them. Training includes copies with noise, blur, shifts and erased boxes."
+  },
+  {
+    "id": "yuksel-robust-mnist",
+    "task": "Robust MNIST, 42 conditions",
+    "domain": "vision",
+    "suite": "robust-mnist",
+    "metric": "Mean accuracy of six equal groups",
+    "unit": "%",
+    "direction": "higher",
+    "score": 98.72,
+    "baselines": [
+      {
+        "name": "CNN with augmentation",
+        "score": 95.01,
+        "kind": "neural",
+        "url": "https://github.com/kayuksel/robust-mnist"
+      },
+      {
+        "name": "CNN, clean training",
+        "score": 78.14,
+        "kind": "neural",
+        "url": "https://github.com/kayuksel/robust-mnist"
+      }
+    ],
+    "by": "Kamer Ali Yuksel",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2027-01-02",
+    "source": "https://github.com/kayuksel/robust-mnist",
+    "code": "https://github.com/kayuksel/robust-mnist",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Clean digits, noise, padding, geometry, MNIST-C and ten other corruptions, on the 10,000 test images. Same program as the MNIST-C entry.",
+    "caveat": "The author wrote the benchmark and trained both CNNs, and published CNNs score higher than them on MNIST-C. One of the six groups is MNIST-C. The agent saw these corruption types on training digits."
+  },
+  {
+    "id": "yuksel-robust-mnist-exam",
+    "task": "Robust MNIST exam, 15 more corruptions",
+    "domain": "vision",
+    "suite": "robust-mnist",
+    "metric": "Mean accuracy, 15 corruptions",
+    "unit": "%",
+    "direction": "higher",
+    "score": 97.85,
+    "baselines": [
+      {
+        "name": "CNN with augmentation",
+        "score": 90.05,
+        "kind": "neural",
+        "url": "https://github.com/kayuksel/robust-mnist"
+      },
+      {
+        "name": "CNN, clean training",
+        "score": 60.36,
+        "kind": "neural",
+        "url": "https://github.com/kayuksel/robust-mnist"
+      }
+    ],
+    "by": "Kamer Ali Yuksel",
+    "origin": "third-party",
+    "model": "Claude Opus 5.6",
+    "date": "2027-01-02",
+    "source": "https://github.com/kayuksel/robust-mnist",
+    "code": "https://github.com/kayuksel/robust-mnist",
+    "evidence": "code",
+    "tie": "named",
+    "note": "Corruptions from the MNIST-C authors' code that are not in MNIST-C. No program was run on them until this one was frozen.",
+    "caveat": "One corruption was first built wrongly, then fixed and scored again for every program. Several are close to types seen in development. Both CNNs were trained by the author."
+  },
+  {
     "id": "wang-imagenet10",
     "task": "10-class ImageNet, symbolic rules",
     "domain": "vision",

@@ -40,5 +40,12 @@
     "date": "2026-12-28",
     "text": "An agent recorded 18,880 robot bottle flips. When the team regraded the attempts, none was a real flip. The evaluator matters as much as the program.",
     "url": "https://x.com/robocurve/status/2137661442371498180"
+  },
+  {
+    "title": "Clean MNIST accuracy hides failures",
+    "by": "Kamer Ali Yuksel",
+    "date": "2027-01-02",
+    "text": "Nine MNIST classifiers under 42 test conditions. The 979-byte program scores 98.7% on clean digits and 56.1% with Gaussian noise. A CNN trained with ordinary augmentation scores 99.4% on clean digits and 14.2% on inverted ones.",
+    "url": "https://github.com/kayuksel/robust-mnist"
   }
 ]
